@@ -216,22 +216,30 @@ function Invoke-DshCli([string[]]$CliArgs) {
 }
 
 function Invoke-Node([string]$ScriptPath, [string[]]$ScriptArgs) {
-    if ($script:NodeExe -ne $null) {
-        & $script:NodeExe $ScriptPath @ScriptArgs | Out-Host
-        return $LASTEXITCODE
-    }
-    if ($script:AppExe -ne $null) {
-        $old = $env:ELECTRON_RUN_AS_NODE
-        $env:ELECTRON_RUN_AS_NODE = '1'
-        try {
-            & $script:AppExe $ScriptPath @ScriptArgs | Out-Host
+    # Same stderr contract as Invoke-DshCli: node reports failures on stderr,
+    # and PS 5.1 would raise NativeCommandError before the exit code is read.
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        if ($script:NodeExe -ne $null) {
+            & $script:NodeExe $ScriptPath @ScriptArgs | Out-Host
             return $LASTEXITCODE
-        } finally {
-            if ($old -eq $null) { Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue }
-            else { $env:ELECTRON_RUN_AS_NODE = $old }
         }
+        if ($script:AppExe -ne $null) {
+            $old = $env:ELECTRON_RUN_AS_NODE
+            $env:ELECTRON_RUN_AS_NODE = '1'
+            try {
+                & $script:AppExe $ScriptPath @ScriptArgs | Out-Host
+                return $LASTEXITCODE
+            } finally {
+                if ($old -eq $null) { Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue }
+                else { $env:ELECTRON_RUN_AS_NODE = $old }
+            }
+        }
+        return 127
+    } finally {
+        $ErrorActionPreference = $previousPreference
     }
-    return 127
 }
 
 function Get-RepoBaseUrl {
@@ -340,13 +348,37 @@ if ($Source -eq '' -or $Source -eq $null) {
         return
     }
     if ((Test-Path -LiteralPath $InstallDir) -and -not (Test-Package $InstallDir)) {
-        Fail "InstallDir exists but is not a DSH-Persian-VazirFont checkout: $InstallDir`n       Move it aside, or pass -InstallDir with a free path."
+        # A clone interrupted mid-flight (terminal closed, or the historical
+        # NativeCommandError below) leaves a .git skeleton with no
+        # package.json. That remnant is ours to clear; anything else in the
+        # directory is the user's and stays untouched.
+        $isEmpty = @(Get-ChildItem -LiteralPath $InstallDir -Force).Count -eq 0
+        $isPartialClone = (Test-Path -LiteralPath (Join-Path $InstallDir '.git')) -and -not (Test-Path -LiteralPath (Join-Path $InstallDir 'package.json'))
+        if ($isPartialClone) {
+            Write-Warn "removing the partial checkout at $InstallDir (an earlier clone was interrupted)"
+            Remove-Item -LiteralPath $InstallDir -Recurse -Force
+        } elseif (-not $isEmpty) {
+            Fail "InstallDir exists but is not a DSH-Persian-VazirFont checkout: $InstallDir`n       Move it aside, or pass -InstallDir with a free path."
+        }
     }
     if ($gitCommand -ne $null) {
         Write-Ok "cloning $RepoUrl ($Branch)"
         New-Item -ItemType Directory -Force -Path (Split-Path -Path $InstallDir -Parent) | Out-Null
-        & $gitCommand clone --depth 1 --branch $Branch $RepoUrl $InstallDir 2>&1 | Out-Host
-        if ($LASTEXITCODE -ne 0) { Fail "git clone failed with $LASTEXITCODE" }
+        # git reports progress ("Cloning into ...") on stderr. Windows
+        # PowerShell 5.1 turns native stderr into a terminating
+        # NativeCommandError under $ErrorActionPreference = 'Stop', which
+        # used to kill the installer mid-clone even though git was
+        # succeeding. Relax the preference for exactly this call, as in
+        # Invoke-DshCli, and judge by the exit code.
+        $previousPreference = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        try {
+            & $gitCommand clone --depth 1 --branch $Branch $RepoUrl $InstallDir 2>$null | Out-Host
+            $cloneCode = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $previousPreference
+        }
+        if ($cloneCode -ne 0) { Fail "git clone failed with $cloneCode" }
     } else {
         Install-FromZip $InstallDir
     }

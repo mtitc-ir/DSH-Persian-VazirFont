@@ -58,8 +58,13 @@ if ($DryRun) {
 } else {
     $backup = Join-Path $profileDir ("package.json.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
     Copy-Item -LiteralPath (Join-Path $profileDir 'package.json') -Destination $backup -Force
-    & node (Join-Path $Source 'scripts/register.mjs') $profileDir $packageName remove
-    if ($LASTEXITCODE -ne 0) { Fail "bundle unregistration failed; manifest left untouched (backup: $backup)" }
+    # Native commands write progress/failures to stderr, which PS 5.1 turns
+    # into a terminating NativeCommandError under 'Stop' (see install.ps1).
+    # Relax the preference around the call and judge by the exit code.
+    $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { & node (Join-Path $Source 'scripts/register.mjs') $profileDir $packageName remove; $nodeCode = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $prevPref }
+    if ($nodeCode -ne 0) { Fail "bundle unregistration failed; manifest left untouched (backup: $backup)" }
     Write-Ok "manifest backed up to $(Split-Path -Leaf $backup)"
 }
 
@@ -72,8 +77,10 @@ if (-not $dsh -and -not $DryRun) { Fail 'dsh is not on PATH' }
 if ($DryRun) {
     Write-Ok "would run: dsh plugin --profile $Profile remove $packageName"
 } else {
-    & dsh plugin --profile $Profile remove $packageName
-    if ($LASTEXITCODE -ne 0) { Write-Host '    ! dsh plugin remove failed - the bundle is already unregistered, so it is inert either way.' -ForegroundColor Yellow }
+    $prevPref = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { & dsh plugin --profile $Profile remove $packageName; $dshCode = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $prevPref }
+    if ($dshCode -ne 0) { Write-Host '    ! dsh plugin remove failed - the bundle is already unregistered, so it is inert either way.' -ForegroundColor Yellow }
     else { Write-Ok 'dependency removed' }
 }
 
