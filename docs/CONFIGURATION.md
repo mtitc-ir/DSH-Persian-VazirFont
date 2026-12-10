@@ -70,9 +70,9 @@ and keeps the app's own foreground legible underneath.
 
 | Variable | Default | Used for |
 |---|---|---|
-| `--dsh-persian-vazirfont-accent` | `#0d9488` (turquoise) | h2, h5, links, list markers, table headers, code blocks |
-| `--dsh-persian-vazirfont-accent-2` | `#2563eb` (blue) | h3 |
-| `--dsh-persian-vazirfont-gold` | `#b45309` (gold) | h1 gradient end, h4, blockquotes, inline code, emphasis, link underlines, rules |
+| `--dsh-persian-vazirfont-accent` | `#14b8a6` (vivid turquoise) | h2, h5, links, list markers, table headers, code blocks |
+| `--dsh-persian-vazirfont-accent-2` | `#3b82f6` (vivid blue) | h3 |
+| `--dsh-persian-vazirfont-gold` | `#d97706` (amber) | h1 gradient end, h4, blockquotes, inline code, emphasis, link underlines, rules |
 
 Element mapping: h1 gradient (turquoise → gold), h2 turquoise, h3 blue,
 h4 gold, h5 soft turquoise, h6 muted with a turquoise share; links turquoise
