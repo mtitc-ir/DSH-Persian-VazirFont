@@ -63,7 +63,11 @@ behind the app's `--dsh-font-family-text`. See
 In this variant the same Vazirmatn faces serve all three roles. That is why the
 nine woff2 files contain three distinct hashes: one per weight (400/500/700),
 repeated across the three role folders. `scripts/verify.mjs` asserts exactly
-that shape.
+that shape. The same injected stylesheet also color-differentiates prose
+(headings step turquoise → blue → gold by level, links/code/quotations take
+accent tints) from three `--dsh-persian-vazirfont-accent*` variables mixed
+with the text color, so it adapts to the app's light/dark surface; see
+[CONFIGURATION.md](CONFIGURATION.md#text-colors).
 
 ## The client layer
 

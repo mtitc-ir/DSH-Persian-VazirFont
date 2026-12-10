@@ -297,6 +297,122 @@ html:lang(ar) :is(.highlight, [class*="_highlight_"]),
 [data-dsh-persian-vazirfont-bidi="1"] [role="button"] {
   unicode-bidi: isolate;
 }
+
+/* Color-differentiated reading text.
+   One analogous hue family (turquoise -> blue) plus its warm complement (gold):
+   headings step through the family by level, links take turquoise with a gold
+   underline, quotations and inline code take a gold tint, emphasis takes a
+   measured share of each accent. Every accent is mixed with the surrounding
+   text color, so the scale stays legible on light and dark surfaces alike and
+   follows the app's own foreground instead of fighting it. Override the three
+   variables to re-skin the scale; nothing here is hard-coded per element. */
+:root {
+  --dsh-persian-vazirfont-accent: #0d9488;
+  --dsh-persian-vazirfont-accent-2: #2563eb;
+  --dsh-persian-vazirfont-gold: #b45309;
+}
+::selection {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 32%, transparent);
+}
+h1 {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 62%, currentColor);
+  font-weight: 800;
+  line-height: 1.3;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background-image: linear-gradient(90deg, var(--dsh-persian-vazirfont-accent), var(--dsh-persian-vazirfont-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+h2 {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 70%, currentColor);
+  font-weight: 800;
+  line-height: 1.35;
+}
+h3 {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent-2) 64%, currentColor);
+  font-weight: 750;
+  line-height: 1.4;
+}
+h4 {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 62%, currentColor);
+  font-weight: 700;
+  line-height: 1.4;
+}
+h5 {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 48%, currentColor);
+  font-weight: 700;
+  line-height: 1.45;
+}
+h6 {
+  color: color-mix(in srgb, currentColor 70%, var(--dsh-persian-vazirfont-accent));
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+}
+:is(p, li, blockquote, dd, td) a {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 80%, currentColor);
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 55%, transparent);
+  text-underline-offset: 0.18em;
+}
+:is(p, li, blockquote, dd, td) a:hover {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 75%, currentColor);
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 60%, transparent);
+}
+:is(p, li, blockquote, dd, td) strong {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 40%, currentColor);
+  font-weight: 700;
+}
+:is(p, li, blockquote, dd, td) em {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 58%, currentColor);
+}
+:is(p, li, blockquote, dd, td) code {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 13%, transparent);
+  border-radius: 0.375em;
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 48%, currentColor);
+  font-size: 0.92em;
+  padding: 0.08em 0.35em;
+}
+pre {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 22%, transparent);
+  border-inline-start: 3px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 55%, transparent);
+  border-radius: 0.5em;
+  padding: 0.75em 1em;
+}
+blockquote {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 8%, transparent);
+  border-inline-start: 3px solid color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 72%, transparent);
+  border-radius: 0.375em;
+  color: color-mix(in srgb, currentColor 88%, var(--dsh-persian-vazirfont-gold));
+  padding-block: 0.35em;
+  padding-inline-start: 1em;
+}
+li::marker {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 72%, currentColor);
+}
+mark {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 30%, transparent);
+  color: inherit;
+}
+small, caption {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+th {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 12%, transparent);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 48%, currentColor);
+}
+td {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+hr {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 65%, transparent), color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 65%, transparent), transparent);
+  border: 0;
+  height: 1px;
+}
 `
 
 /** Runs in the page. Serialized with toString(), so it must be self-contained. */

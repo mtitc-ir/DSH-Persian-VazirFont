@@ -59,6 +59,7 @@ if (manifest) {
   const indexSource = readFileSync(join(root, 'index.js'), 'utf8')
   check("font route is '/dsh-persian-vazirfont/fonts'", indexSource.includes("'/dsh-persian-vazirfont/fonts'"))
   check('no legacy dsh-arabic font route remains', !indexSource.includes('/dsh-arabic/fonts'))
+  check('text color scale variables are defined', indexSource.includes('--dsh-persian-vazirfont-accent:') && indexSource.includes('--dsh-persian-vazirfont-gold:'))
 }
 
 try {

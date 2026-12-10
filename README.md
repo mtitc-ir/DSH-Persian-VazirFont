@@ -24,6 +24,8 @@ Three layers, one bundle row:
 
 Folder and file names are the upstream load-bearing contract; the contents are Vazirmatn. See [fonts/VAZIRMATN.md](fonts/VAZIRMATN.md).
 
+Reading text is also **color-differentiated** on one harmonious scale — turquoise through blue for the heading levels, gold as the warm counter-accent for quotations, inline code and emphasis, gradient on the top heading. Every color is mixed with the surrounding text color, so the scale adapts to light and dark surfaces and stays legible on both; the three accents are CSS variables you can override. See [Configuration](docs/CONFIGURATION.md#text-colors).
+
 A font chosen in **Settings → General** (`--dsh-font-family-text`) always wins over the bundled faces; an empty field keeps Vazirmatn. The app's own font stack stays behind every family as fallback, and the code (monospace) family is never touched. In a serverless composition the font route answers 404 and the browser falls through to the app stack, as if the layer were absent.
 
 ## Install
