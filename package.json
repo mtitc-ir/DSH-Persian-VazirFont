@@ -2,24 +2,39 @@
   "name": "dsh-arabic",
   "version": "0.4.6",
   "private": false,
-  "description": "Arabic experience for DeepSeek Harness: bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack registered through the official locale service.",
+  "description": "Arabic experience for DeepSeek Harness: bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack, with Vazirmatn v33.003 fonts bundled (dsh-arabic-vazirmatn variant).",
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
     "./client": "./lib/client.js",
     "./locales/*": "./locales/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "LICENSE",
-    "README.en.md",
     "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "NOTICE.md",
+    "AGENT.md",
     "cordis.patch.yml",
     "fonts",
     "index.js",
     "lib",
-    "locales"
+    "locales",
+    "locale/*.json",
+    "icon.svg",
+    "docs/*.md",
+    "scripts/*.mjs",
+    "install.ps1",
+    "install.cmd",
+    "update.cmd",
+    "uninstall.ps1",
+    "uninstall.cmd"
   ],
   "license": "MIT",
   "dsh": {
@@ -46,34 +61,23 @@
     "rtl",
     "bidi",
     "localization",
-    "i18n"
+    "i18n",
+    "vazirmatn",
+    "fonts"
   ],
   "scripts": {
-    "build": "node scripts/build-client.mjs",
-    "test": "node tests/verify-rtl.mjs && node tests/verify-locales.mjs && node tests/golden-direction.mjs && node tests/verify-fonts.mjs",
-    "extract": "node scripts/extract-catalog.mjs",
-    "assemble": "node scripts/assemble-translations.mjs --from translations",
-    "lint": "node scripts/lint-consistency.mjs --strict",
-    "status": "node scripts/status.mjs",
-    "docs": "node scripts/check-docs.mjs",
-    "family": "node scripts/check-bidi-family.mjs",
-    "bench": "node scripts/check-bench.mjs",
-    "browser": "node tests/browser-bidi.mjs",
-    "peer": "node scripts/check-runtime-peer.mjs",
-    "check": "node scripts/build-client.mjs --check && node scripts/lint-consistency.mjs --strict && node scripts/check-docs.mjs && node scripts/check-bidi-family.mjs && node scripts/check-runtime-peer.mjs && npm test"
+    "check": "node --check index.js && node --check lib/client.js && node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs"
   },
   "engines": {
     "node": ">=20"
   },
+  "homepage": "https://github.com/mtitc-ir/DSH-Persian-VazirFont#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SMSMy/dsh-arabic.git"
+    "url": "git+https://github.com/mtitc-ir/DSH-Persian-VazirFont.git"
   },
   "bugs": {
-    "url": "https://github.com/SMSMy/dsh-arabic/issues"
-  },
-  "homepage": "https://github.com/SMSMy/dsh-arabic#readme",
-  "devDependencies": {
-    "esbuild": "^0.28.2"
+    "url": "https://github.com/mtitc-ir/DSH-Persian-VazirFont/issues"
   }
 }

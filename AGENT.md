@@ -57,13 +57,17 @@ Read this file first in any session that works on this folder.
 ## Transfer status
 
 - [x] Full copy of the installed package into this folder (hash-verified, 0 mismatches).
-- [x] English documentation completed: `README.md`, `TRANSFER.md`, this file,
-      and an English-only `fonts/README.md`.
 - [x] Public GitHub repository created: https://github.com/mtitc-ir/DSH-Persian-VazirFont
       (created with the stored `majidkashi` credential; `gh` is not installed and not needed).
 - [x] Pushed to GitHub and verified: remote `main` matches the local HEAD
       (checked with `git ls-remote`). Repository default branch is `main`.
-- [ ] Not yet installed on the target Harness — instructions in `README.md`.
+- [x] Repository restructured to the `DSH-statusline` pattern (owner request):
+      full English README with a one-command PowerShell install, `docs/` set
+      (INSTALL / CONFIGURATION / TROUBLESHOOTING / ARCHITECTURE), `install.ps1` +
+      `.cmd` wrappers, `uninstall.ps1`, `scripts/register.mjs`,
+      `scripts/verify.mjs`, CI workflow, `CHANGELOG.md`, `CONTRIBUTING.md`,
+      `NOTICE.md`, `icon.svg`, `locale/en.json`.
+- [ ] Not yet installed on the target Harness — instructions in `README.md` / `docs/INSTALL.md`.
 
 ## Install on the target Harness (summary)
 

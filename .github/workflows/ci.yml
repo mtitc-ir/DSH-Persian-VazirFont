@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax-check JavaScript
+        run: |
+          node --check index.js
+          node --check lib/client.js
+          node --check scripts/register.mjs
+          node --check scripts/verify.mjs
+      - name: Parse JSON manifests
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('locale/en.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('locales/ar.json','utf8'))"
+      - name: Verify bundle payload
+        run: node scripts/verify.mjs

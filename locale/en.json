@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Arabic RTL with Vazirmatn fonts",
+    "description": "Bidi-safe RTL rendering for mixed Arabic/English content and a full Arabic UI language pack, with Vazirmatn v33.003 serving the interface, reading text, and headings."
+  }
+}
