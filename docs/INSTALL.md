@@ -80,7 +80,7 @@ Four things, in this order:
 1. **Finds the target profile.** `-Profile`, then `$env:DSH_PROFILE`, then `desktop`, then `web`, then the only profile that exists. An ambiguous choice fails loudly rather than guessing.
 2. **Finds the CLI and runtime.** `-DshPath`, then `$env:DSH_CLI`, then `PATH`, then the paths bundled with the desktop app. `dsh` does not have to be on `PATH`, and neither does Node.
 3. **Obtains a source tree.** An already-linked checkout wins. Otherwise the script's own directory is used, and failing that the repository is cloned into `-InstallDir` — or downloaded as a zip when Git is unavailable. The checkout is checked for the bundle payload (`index.js`, `lib/client.js`, `fonts/VAZIRMATN.md`) before anything is linked.
-4. **Links and activates.** The package is added to the profile's dependencies as a `link:` entry (a link, never a copy), then registered in `dsh.profile.bundles` in the same `package.json`. That list entry is what actually turns the plugin on; linking alone does nothing visible.
+4. **Links and activates.** The package is added to the profile's dependencies as a `link:` entry (a link, never a copy), then registered in `dsh.profile.bundles` in the same `package.json`. That list entry is what actually turns the plugin on; linking alone does nothing visible. If the profile still carries the legacy upstream name (`dsh-arabic`) from before this project's rename, it is unregistered and unlinked in the same run — both copies loaded at once would double-inject and keep the old font route alive.
 
 It also repairs two specific breakages it has seen:
 

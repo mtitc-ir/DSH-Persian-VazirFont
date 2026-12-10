@@ -57,7 +57,9 @@ Read this file first in any session that works on this folder.
 - The payload copy on the source machine still lives under the old installed name in
   that profile; the rename here takes effect where this repository is installed.
   Do not "fix" the current machine's profile — outside-workspace changes are forbidden.
-- Optional peer dependency: `@deepseek-ai/dsh >=0.2.0-0`. Requires Node `>=20`.
+- No peer dependencies (the upstream optional `@deepseek-ai/dsh` peer was dropped in
+  the rename: nothing imports it, and pnpm warns on every `link:` install otherwise).
+  Requires Node `>=20`.
 - No build/install scripts run at install time; `index.js` and `lib/client.js` are
   ready-made, so a local directory installs directly.
 - `locales/ar.json` is functional Arabic UI data (the language pack), not

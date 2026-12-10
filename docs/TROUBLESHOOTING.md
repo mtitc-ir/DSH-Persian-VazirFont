@@ -27,6 +27,22 @@ The bundle is installed and linked but inert. In order:
    resolved profile. The bundle appears only in the profile the running
    Harness instance uses.
 
+## Both bundle names appear, or the old font route is still served
+
+The profile was upgraded in place from the upstream bundle, so **both**
+`dsh-arabic` and `dsh-persian-vazirfont` sit in its `dsh.profile.bundles`
+list (and usually both in `dependencies`). Both copies load: styles inject
+twice and `/dsh-arabic/fonts/v0.4.6/…` keeps answering next to the new route.
+Re-running the installer migrates the profile automatically — it unregisters
+and unlinks the legacy name in the same run. By hand:
+
+```
+node scripts/register.mjs <profileDir> dsh-arabic remove
+dsh plugin --profile <name> remove dsh-arabic
+```
+
+Then restart DeepSeek Harness and reload with Ctrl+Shift+R.
+
 ## The bundle is installed but the fonts did not change
 
 1. **A font chosen in Settings → General wins.** `--dsh-font-family-text`

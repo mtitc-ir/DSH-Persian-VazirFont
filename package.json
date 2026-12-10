@@ -44,14 +44,6 @@
       "platform": "web"
     }
   },
-  "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.0-0 <0.2.1-0 || >=0.2.1-0"
-  },
-  "peerDependenciesMeta": {
-    "@deepseek-ai/dsh": {
-      "optional": true
-    }
-  },
   "keywords": [
     "dsh",
     "dsh-plugin",

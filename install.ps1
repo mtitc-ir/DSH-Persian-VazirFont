@@ -463,6 +463,43 @@ if ($DryRun) {
     Write-Ok 'dependency linked'
 }
 
+# ------------------------------------------------- legacy name migration --
+# This bundle was renamed from `dsh-arabic`. A profile upgraded in place can
+# still carry the old name in its dependencies and bundle list, which loads
+# BOTH copies (double injection, and the old font route stays alive). Detect
+# that state and migrate: unregister the legacy name, then unlink it.
+$legacyName = 'dsh-arabic'
+$legacyManifest = Get-ProfileManifest $profileDir
+$legacyBundles = @()
+$legacyDep = $null
+if ($legacyManifest -ne $null) {
+    if ($legacyManifest.dsh -ne $null -and $legacyManifest.dsh.profile -ne $null) { $legacyBundles = @($legacyManifest.dsh.profile.bundles) }
+    if ($legacyManifest.dependencies -ne $null) { $legacyDep = $legacyManifest.dependencies.PSObject.Properties[$legacyName] }
+}
+if ($legacyBundles -contains $legacyName -or $legacyDep -ne $null) {
+    Write-Step "Migrating from the legacy bundle name ($legacyName)"
+    if ($DryRun) {
+        Write-Ok "would unregister $legacyName from dsh.profile.bundles"
+        Write-Ok "would run: dsh plugin --profile $Profile remove $legacyName"
+    } else {
+        if ($legacyBundles -contains $legacyName) {
+            $backup = Join-Path $profileDir ('package.json.bak-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+            Copy-Item -LiteralPath $manifestPath -Destination $backup -Force
+            $code = Invoke-Node (Join-Path $Source 'scripts\register.mjs') @($profileDir, $legacyName, 'remove')
+            if ($code -ne 0) {
+                Copy-Item -LiteralPath $backup -Destination $manifestPath -Force
+                Fail "legacy unregistration failed; profile manifest restored from $backup"
+            }
+            Write-Ok "legacy bundle unregistered (manifest backed up)"
+        }
+        if ($legacyDep -ne $null) {
+            $code = Invoke-DshCli @('plugin', '--profile', $Profile, 'remove', $legacyName)
+            if ($code -ne 0) { Write-Warn "could not remove the legacy $legacyName dependency; its bundle entry is gone, so it is inert" }
+            else { Write-Ok "legacy $legacyName dependency removed" }
+        }
+    }
+}
+
 # ------------------------------------------------------------ register --
 Write-Step 'Registering the bundle (this is what activates it)'
 $current = Get-ProfileManifest $profileDir
