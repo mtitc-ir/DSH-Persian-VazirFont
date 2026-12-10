@@ -61,7 +61,8 @@ Read this file first in any session that works on this folder.
       and an English-only `fonts/README.md`.
 - [x] Public GitHub repository created: https://github.com/mtitc-ir/DSH-Persian-VazirFont
       (created with the stored `majidkashi` credential; `gh` is not installed and not needed).
-- [ ] Push to GitHub and verify via the GitHub API (final step of the transfer session).
+- [x] Pushed to GitHub and verified: remote `main` matches the local HEAD
+      (checked with `git ls-remote`). Repository default branch is `main`.
 - [ ] Not yet installed on the target Harness — instructions in `README.md`.
 
 ## Install on the target Harness (summary)
