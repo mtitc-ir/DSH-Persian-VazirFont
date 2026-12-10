@@ -18,7 +18,7 @@ Symptom first. Each entry says what to check, in order.
 The bundle is installed and linked but inert. In order:
 
 1. **The activation entry is missing.** Linking a package into a profile does
-   not activate it. `<profile>/package.json` must list `dsh-arabic` in
+   not activate it. `<profile>/package.json` must list `dsh-persian-vazirfont` in
    `dsh.profile.bundles`. The installer writes it; a hand install that skipped
    step 2 in [INSTALL.md](INSTALL.md#installing-by-hand) does not.
 2. **The Web UI was not reloaded into the new module generation.** Reload with
@@ -32,16 +32,16 @@ The bundle is installed and linked but inert. In order:
 1. **A font chosen in Settings → General wins.** `--dsh-font-family-text`
    (Settings → General) takes precedence over the bundled fonts. Clear that
    field to get the bundled Vazirmatn faces.
-2. **`DSH_ARABIC_FONTS` points somewhere empty.** That is the documented way to
+2. **`DSH_PERSIAN_VAZIRFONT_FONTS` points somewhere empty.** That is the documented way to
    opt out of the bundled fonts entirely. Unset it (or point it at this bundle's
    `fonts/` directory) and restart the host process.
 3. **Serverless composition.** Without a web server, the font route
-   (`/dsh-arabic/fonts/…`) answers 404 and the browser falls through to the
+   (`/dsh-persian-vazirfont/fonts/…`) answers 404 and the browser falls through to the
    app's own stack. That path is expected to look like "no font layer".
 
-To tell which case you are in: in DevTools, check that `--dsh-arabic-sans` is
+To tell which case you are in: in DevTools, check that `--dsh-persian-vazirfont-sans` is
 defined and look at the Network panel for a 200 (or 404) on
-`/dsh-arabic/fonts/v0.4.6/…`.
+`/dsh-persian-vazirfont/fonts/v1.0.0/…`.
 
 ## The bundle is not listed in Plugins
 
@@ -52,7 +52,7 @@ package. Point it at this repository's root — the folder containing
 
 ## Thmanyah fonts are back after an update
 
-Installing or reinstalling `dsh-arabic` from npm restores the upstream thmanyah
+Installing or reinstalling `dsh-persian-vazirfont` from npm restores the upstream thmanyah
 woff2 files — the npm package overwrites the linked contents with its own.
 Re-register this repository afterwards:
 
@@ -102,9 +102,9 @@ manifest write.
 
 - Output of `.\install.ps1 -DryRun`
 - `node scripts/verify.mjs` output from the checkout
-- The profile's `dsh.profile.bundles` list and the `dsh-arabic` entry under
+- The profile's `dsh.profile.bundles` list and the `dsh-persian-vazirfont` entry under
   `dependencies` in its `package.json`
-- Whether `--dsh-arabic-sans` is defined in DevTools, and the status of the
-  `/dsh-arabic/fonts/v0.4.6/…` requests
+- Whether `--dsh-persian-vazirfont-sans` is defined in DevTools, and the status of the
+  `/dsh-persian-vazirfont/fonts/v1.0.0/…` requests
 - Whether a font is set in Settings → General, and the value of
-  `DSH_ARABIC_FONTS`
+  `DSH_PERSIAN_VAZIRFONT_FONTS`

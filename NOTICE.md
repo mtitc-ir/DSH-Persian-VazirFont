@@ -4,7 +4,7 @@ Read this before redistributing or reusing this repository.
 
 ## Where this code came from
 
-This repository is a packaged copy of the installed npm bundle **`dsh-arabic@0.4.6`** from [SMSMy/dsh-arabic](https://github.com/SMSMy/dsh-arabic), in its **dsh-arabic-vazirmatn** variant: the upstream font files replaced by Vazirmatn faces (see the table below). It exists so the bundle can be carried to another DeepSeek Harness by `git clone` + link, without depending on the original machine or on npm availability.
+This repository is a packaged copy of the installed npm bundle **`dsh-arabic@0.4.6`** from [SMSMy/dsh-arabic](https://github.com/SMSMy/dsh-arabic), in its **Vazirmatn** variant, renamed for this project to `dsh-persian-vazirfont` 1.0.0: the upstream font files replaced by Vazirmatn faces (see the table below). It exists so the bundle can be carried to another DeepSeek Harness by `git clone` + link, without depending on the original machine or on npm availability.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@ The payload files (`index.js`, `lib/client.js`, `locales/ar.json`, `cordis.patch
 | Arabic UI translations (`locales/ar.json`) | SMSMy/dsh-arabic @0.4.6 | Part of the MIT bundle payload |
 | Font files in `fonts/thmanyah*/` (woff2 contents) | [Vazirmatn project](https://github.com/rastikerdar/vazirmatn), v33.003 | **SIL Open Font License 1.1** — see `fonts/OFL-Vazirmatn.txt`. Files are renamed to upstream role filenames; contents unmodified. |
 | Thmanyah license PDFs (`fonts/LICENSE.pdf`, `fonts/LICENSE-ar.pdf`) | thmanyah Publishing & Distribution, inherited from the upstream bundle | Upstream license texts kept for provenance. The font files in this repository are Vazirmatn, **not** thmanyah cuts; the thmanyah terms do not govern them. |
-| Upstream documentation (`README.en.md`) | SMSMy/dsh-arabic | Part of the MIT bundle payload |
+| Upstream documentation | SMSMy/dsh-arabic (upstream repository) | Not vendored in this repository; the upstream English manual lives there. This repository's own documentation describes the renamed package. |
 
 ## Marks and names
 

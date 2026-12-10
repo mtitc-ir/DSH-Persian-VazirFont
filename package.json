@@ -1,8 +1,8 @@
 {
-  "name": "dsh-arabic",
-  "version": "0.4.6",
+  "name": "dsh-persian-vazirfont",
+  "version": "1.0.0",
   "private": false,
-  "description": "Arabic experience for DeepSeek Harness: bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack, with Vazirmatn v33.003 fonts bundled (dsh-arabic-vazirmatn variant).",
+  "description": "Arabic experience for DeepSeek Harness: bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack, with Vazirmatn v33.003 fonts bundled (Vazirmatn variant).",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -16,7 +16,6 @@
   "files": [
     "LICENSE",
     "README.md",
-    "README.en.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "NOTICE.md",

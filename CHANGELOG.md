@@ -1,8 +1,20 @@
 # Changelog
 
-Notable changes, newest first. This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure. The package version stays `0.4.6` because it tracks the upstream bundle it packages; entries here describe this repository's packaging around it.
+Notable changes, newest first. This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure. The package versions independently (`1.0.0` since the rename below); its payload code is the upstream bundle at 0.4.6 with the Vazirmatn font substitution.
 
 ## [Unreleased]
+
+### Changed — renamed to `dsh-persian-vazirfont` 1.0.0
+
+This project is no longer published under the upstream bundle's name. Everywhere it refers to **this** package, the old identity is replaced:
+
+- package name `dsh-arabic` → `dsh-persian-vazirfont`; version `0.4.6` → `1.0.0` (the payload remains the upstream 0.4.6 code with the Vazirmatn substitution);
+- font route `/dsh-arabic/fonts/v0.4.6/…` → `/dsh-persian-vazirfont/fonts/v1.0.0/…` (`FONT_ROUTE` in `index.js`), cordis row id/name, and the installer's package name;
+- internal tokens renamed consistently in `index.js` and `lib/client.js`: CSS variables `--dsh-persian-vazirfont-*`, `data-dsh-persian-vazirfont-*` attributes, the `dsh-persian-vazirfont:change` event, style id, animation names, and the `__dshPersianVazirFont*` window globals — plus the env var, now `DSH_PERSIAN_VAZIRFONT_FONTS`, and the `@font-face` family names (Vazirmatn Sans/Text/Display);
+- `scripts/verify.mjs` now also asserts the new font route and the absence of the legacy one. The persisted RTL toggle key changed with the rename, so that one preference resets on first load.
+- The upstream English manual (`README.en.md`) was dropped from this repository: it documents the old package name. This repository's README + `docs/` describe the renamed package; the upstream manual remains at the upstream repository.
+
+The old name legitimately remains only where it denotes the **upstream** project itself: the upstream repository link and the npm restore command in the troubleshooting docs.
 
 ### Added
 
@@ -15,13 +27,13 @@ Notable changes, newest first. This project uses [Keep a Changelog](https://keep
 
 ### Changed
 
-- `README.md` is now this bundle's own English manual; the upstream English documentation remains in `README.en.md`, unchanged.
+- `README.md` is now this bundle's own English manual; the upstream English documentation was removed in the rename below (it documented the old package name) and remains at the upstream repository.
 - `fonts/README.md` is English-only (the Arabic section of the upstream file was dropped; the English section was kept and extended).
-- `package.json` repointed at this repository (homepage/repository/bugs), with additive `exports`/`files` entries for the icon, locale, docs, scripts and installers. The name (`dsh-arabic`) and version (`0.4.6`) are unchanged: both are load-bearing (see ARCHITECTURE.md).
+- `package.json` repointed at this repository (homepage/repository/bugs), with additive `exports`/`files` entries for the icon, locale, docs, scripts and installers. (Name and version were still the upstream ones at that point; the rename to `dsh-persian-vazirfont` 1.0.0 is recorded above — see ARCHITECTURE.md for why both are load-bearing.)
 
 ## [2026-12-10] — initial transfer bundle
 
 ### Added
 
-- Verbatim copy of the installed `dsh-arabic@0.4.6` payload from a Desktop profile, hash-verified file by file against the installed package (0 mismatches). The copied fonts are the **dsh-arabic-vazirmatn** variant: Vazirmatn v33.003 (weights 400/500/700) renamed to the upstream thmanyah role filenames, per `fonts/VAZIRMATN.md`.
+- Verbatim copy of the installed `dsh-arabic@0.4.6` payload from a Desktop profile, hash-verified file by file against the installed package (0 mismatches). The copied fonts are the **Vazirmatn** variant: Vazirmatn v33.003 (weights 400/500/700) renamed to the upstream thmanyah role filenames, per `fonts/VAZIRMATN.md`.
 - Repository created at `mtitc-ir/DSH-Persian-VazirFont` so the bundle can be carried to another Harness by `git clone` + link, with no dependence on the original machine or the npm registry.

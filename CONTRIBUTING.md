@@ -55,7 +55,7 @@ If you must refresh the payload from a newer upstream release:
 
 ## Changing documentation
 
-- **English only.** No prose in any other language goes into tracked files. (The Arabic strings inside `locales/ar.json` and example snippets in the upstream `README.en.md` are payload data, not documentation.)
+- **English only.** No prose in any other language goes into tracked files. (The Arabic strings inside `locales/ar.json` are payload data, not documentation. The upstream repository is the only place the old package name legitimately appears, as a link.)
 - Symptom-first for troubleshooting, task-first for install: each page states what it changes and how to undo it.
 - If you change installer behavior, update `docs/INSTALL.md` and the README parameter tables in the same commit.
 

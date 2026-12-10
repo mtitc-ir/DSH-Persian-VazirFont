@@ -14,7 +14,7 @@ DevTools or a user stylesheet.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DSH_ARABIC_FONTS` | the bundle's own `fonts/` directory | Directory the host half reads font weights from |
+| `DSH_PERSIAN_VAZIRFONT_FONTS` | the bundle's own `fonts/` directory | Directory the host half reads font weights from |
 
 Point it at an **empty** directory to get no `@font-face` rules and no font
 variables at all — the harness's own stack then applies everywhere, deliberately.
@@ -31,9 +31,9 @@ The host half defines three variables and binds them to element roles:
 
 | Variable | Bound to | Role |
 |---|---|---|
-| `--dsh-arabic-sans` | `--dsw-font-family` | interface default (chrome, tags, buttons) |
-| `--dsh-arabic-serif-text` | `p, li, blockquote, dd` | long-form reading text |
-| `--dsh-arabic-display` | `h1`–`h6` | headings |
+| `--dsh-persian-vazirfont-sans` | `--dsw-font-family` | interface default (chrome, tags, buttons) |
+| `--dsh-persian-vazirfont-serif-text` | `p, li, blockquote, dd` | long-form reading text |
+| `--dsh-persian-vazirfont-display` | `h1`–`h6` | headings |
 
 Each of the three also stands behind the app's own `--dsh-font-family-text`
 (the family picked in **Settings → General**). That variable is read, never
@@ -47,14 +47,14 @@ lacks falls through to it. The code (monospace) family is never touched.
 1. A family chosen in **Settings → General** (`--dsh-font-family-text`) wins over
    the bundled fonts for its roles.
 2. Otherwise the bundled Vazirmatn faces apply, per role.
-3. Otherwise (serverless compositions, `DSH_ARABIC_FONTS` pointed at an empty
+3. Otherwise (serverless compositions, `DSH_PERSIAN_VAZIRFONT_FONTS` pointed at an empty
    directory) the app's own stack applies.
 
 To swap a single role in DevTools, for example paragraphs without the serif
 text cut:
 
 ```css
---dsh-arabic-serif-text: var(--dsh-arabic-sans)
+--dsh-persian-vazirfont-serif-text: var(--dsh-persian-vazirfont-sans)
 ```
 
 To preview in DevTools before committing to a stylesheet, set the variables
@@ -74,7 +74,7 @@ served and licensed.
 
 ## Resetting
 
-- **Fonts back to the harness stack:** set `DSH_ARABIC_FONTS` to an empty
+- **Fonts back to the harness stack:** set `DSH_PERSIAN_VAZIRFONT_FONTS` to an empty
   directory and restart, or uninstall the bundle (`.\uninstall.cmd`).
 - **Fonts back to upstream thmanyah:** install `dsh-arabic@0.4.6` from npm into
   the profile (`dsh plugin --profile <name> add dsh-arabic@0.4.6`). Reinstalling

@@ -14,23 +14,26 @@ Read this file first in any session that works on this folder.
 
 ## What this folder is
 
-- `DSH-Persian-VazirFont/` is an unmodified copy of the installed `dsh-arabic@0.4.6`
-  package, in its **dsh-arabic-vazirmatn** variant (Vazirmatn fonts substituted),
-  prepared for transfer to another Harness via GitHub.
+- `DSH-Persian-VazirFont/` (package `dsh-persian-vazirfont`, version `1.0.0`) is a
+  renamed copy of the installed upstream package (`dsh-arabic@0.4.6`) with Vazirmatn
+  fonts substituted, prepared for transfer to another Harness via GitHub. The rename
+  covers the package name, the cordis row, the font route
+  (`/dsh-persian-vazirfont/fonts/`), CSS variables, data attributes, the env var
+  (`DSH_PERSIAN_VAZIRFONT_FONTS`), and the window global. Payload logic is unchanged.
 - Repository: https://github.com/mtitc-ir/DSH-Persian-VazirFont
 
 ## Source of truth (read-only)
 
 | Item | Value |
 |---|---|
-| Installed package | `C:\Users\Administrator\.dsh\profiles\desktop\node_modules\dsh-arabic` |
+| Installed package (origin of the payload copy) | `C:\Users\Administrator\.dsh\profiles\desktop\node_modules\dsh-arabic` |
 | Profile | `desktop` (`DSH_PROFILE_DIR=C:\Users\Administrator\.dsh\profiles\desktop`) |
-| Version | `0.4.6` — npm source `dsh-arabic@^0.4.6` |
+| This package | `dsh-persian-vazirfont` `1.0.0` — payload copied from upstream `dsh-arabic@0.4.6` |
 | Upstream repository | `https://github.com/SMSMy/dsh-arabic` (in `package.json`) |
 
 ## Why this copy is the Vazirmatn variant
 
-- The `dsh-arabic-vazirmatn` installer replaced the thmanyah woff2 files with
+- The Vazirmatn-variant installer replaced the thmanyah woff2 files with
   **Vazirmatn v33.003** (weights 400/500/700), renamed to the thmanyah filenames
   (see `fonts/VAZIRMATN.md`).
 - Proof: all nine woff2 files have identical hashes across the three role folders
@@ -41,13 +44,19 @@ Read this file first in any session that works on this folder.
 
 ## Technical facts that must not break
 
-- Package name `dsh-arabic` and version `0.4.6` are intentionally unchanged:
-  - The font route is hard-coded in `index.js`: `FONT_ROUTE = '/dsh-arabic/fonts'`.
-  - The version is read from `package.json` and used in `/dsh-arabic/fonts/v<version>/…`.
-  - `cordis.patch.yml` inserts a row named `dsh-arabic`, resolved from the
+- This package's identity is `dsh-persian-vazirfont` at version `1.0.0` (owner-directed
+  rename from the upstream name; the old name/route must not come back):
+  - The font route is hard-coded in `index.js`: `FONT_ROUTE = '/dsh-persian-vazirfont/fonts'`.
+  - The version is read from `package.json` and used in `/dsh-persian-vazirfont/fonts/v<version>/…`.
+  - `cordis.patch.yml` inserts a row named `dsh-persian-vazirfont`, resolved from the
     profile's `node_modules`.
-- Renaming the package requires changing `cordis.patch.yml` and `FONT_ROUTE` too.
-  Default: do not rename.
+  - Internal tokens renamed consistently in `index.js` + `lib/client.js`: CSS variables
+    `--dsh-persian-vazirfont-*`, data attributes `data-dsh-persian-vazirfont-*`, event
+    `dsh-persian-vazirfont:change`, env var `DSH_PERSIAN_VAZIRFONT_FONTS`, globals
+    `__dshPersianVazirFont*`. `scripts/verify.mjs` asserts the route.
+- The payload copy on the source machine still lives under the old installed name in
+  that profile; the rename here takes effect where this repository is installed.
+  Do not "fix" the current machine's profile — outside-workspace changes are forbidden.
 - Optional peer dependency: `@deepseek-ai/dsh >=0.2.0-0`. Requires Node `>=20`.
 - No build/install scripts run at install time; `index.js` and `lib/client.js` are
   ready-made, so a local directory installs directly.
@@ -78,5 +87,5 @@ git clone https://github.com/mtitc-ir/DSH-Persian-VazirFont.git
 dsh plugin --profile <profile-name> add link:<absolute-path-to-this-folder>
 ```
 
-Enable the `dsh-arabic` bundle afterwards and restart the Harness once so the
+Enable the `dsh-persian-vazirfont` bundle afterwards and restart the Harness once so the
 fresh module generation loads.

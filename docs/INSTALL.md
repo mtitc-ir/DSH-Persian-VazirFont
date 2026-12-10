@@ -68,7 +68,7 @@ Inside DeepSeek Harness, the two calls are install and activate:
 
 ```
 plugin_manager install_bundle  target: <absolute path to this directory>
-plugin_manager set_bundle      target: dsh-arabic  enabled: true
+plugin_manager set_bundle      target: dsh-persian-vazirfont  enabled: true
 ```
 
 `install_bundle` links the package into the active profile; `set_bundle` only repairs the activation entry if the bundle list lost it. Both are idempotent.
@@ -125,16 +125,16 @@ For an unsupported platform or a manual setup. No step needs a build.
    cd <profile>
    pnpm add link:<absolute path to this checkout>
    ```
-   or copy the directory into `<profile>/node_modules/dsh-arabic`.
+   or copy the directory into `<profile>/node_modules/dsh-persian-vazirfont`.
 
 2. **Register it** in `<profile>/package.json`:
    ```json
    {
-     "dependencies": { "dsh-arabic": "link:C:/path/to/DSH-Persian-VazirFont" },
+     "dependencies": { "dsh-persian-vazirfont": "link:C:/path/to/DSH-Persian-VazirFont" },
      "dsh": { "profile": { "bundles": [
        "@deepseek-ai/dsh-base",
        "@deepseek-ai/dsh-web-app",
-       "dsh-arabic"
+       "dsh-persian-vazirfont"
      ] } }
    }
    ```
@@ -146,8 +146,8 @@ For an unsupported platform or a manual setup. No step needs a build.
 `scripts/register.mjs` does step 2 for you, which is useful if you are scripting this:
 
 ```
-node scripts/register.mjs <profileDir> dsh-arabic add
-node scripts/register.mjs <profileDir> dsh-arabic remove
+node scripts/register.mjs <profileDir> dsh-persian-vazirfont add
+node scripts/register.mjs <profileDir> dsh-persian-vazirfont remove
 ```
 
 ## Where the files go
@@ -155,7 +155,7 @@ node scripts/register.mjs <profileDir> dsh-arabic remove
 | Path | What |
 |---|---|
 | `%USERPROFILE%\.dsh\profiles\<name>\package.json` | the profile manifest: dependency + `dsh.profile.bundles` |
-| `%USERPROFILE%\.dsh\profiles\<name>\node_modules\dsh-arabic` | a link back to the checkout |
+| `%USERPROFILE%\.dsh\profiles\<name>\node_modules\dsh-persian-vazirfont` | a link back to the checkout |
 | `%LOCALAPPDATA%\DSH\DSH-Persian-VazirFont` | the default clone target for the one-liner |
 
 Nothing is written outside those paths, and nothing is written to the registry or to a startup location.

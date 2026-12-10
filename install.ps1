@@ -80,7 +80,7 @@ try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch { }
 $script:step = 0
-$script:PackageName = 'dsh-arabic'
+$script:PackageName = 'dsh-persian-vazirfont'
 
 # Under `irm ... | iex` there is no script path; the one-liner installs AND
 # updates, so turn on -Update when that is how we were started.

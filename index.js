@@ -1,5 +1,5 @@
 /**
- * dsh-arabic — host half.
+ * dsh-persian-vazirfont — host half.
  *
  * Two jobs:
  *  1. Push the RTL/bidi layer into the Web/Desktop index so mixed Arabic and
@@ -70,19 +70,19 @@ const VERSION = (() => {
     return '0'
   }
 })()
-const FONT_ROUTE = '/dsh-arabic/fonts'
+const FONT_ROUTE = '/dsh-persian-vazirfont/fonts'
 const FONT_URL = FONT_ROUTE + '/v' + VERSION
 /**
- * Where the three folders live. An explicit DSH_ARABIC_FONTS replaces the whole
+ * Where the three folders live. An explicit DSH_PERSIAN_VAZIRFONT_FONTS replaces the whole
  * search — pointing it at an empty directory is how "no font at all" is pinned,
  * by the suite and by a reader who wants the app's own stack back.
  */
-const FONT_ROOT = process.env.DSH_ARABIC_FONTS || join(PLUGIN_ROOT, 'fonts')
+const FONT_ROOT = process.env.DSH_PERSIAN_VAZIRFONT_FONTS || join(PLUGIN_ROOT, 'fonts')
 const FONT_WEIGHTS = [['Regular', 400], ['Medium', 500], ['Bold', 700]]
 const FONT_FAMILIES = [
-  { id: 'sans', name: 'Thmanyah Sans', folder: 'thmanyahsans', variable: '--dsh-arabic-sans' },
-  { id: 'text', name: 'Thmanyah Serif Text', folder: 'thmanyahseriftext', variable: '--dsh-arabic-serif-text' },
-  { id: 'display', name: 'Thmanyah Serif Display', folder: 'thmanyahserifdisplay', variable: '--dsh-arabic-display' }
+  { id: 'sans', name: 'Vazirmatn Sans', folder: 'thmanyahsans', variable: '--dsh-persian-vazirfont-sans' },
+  { id: 'text', name: 'Vazirmatn Text', folder: 'thmanyahseriftext', variable: '--dsh-persian-vazirfont-serif-text' },
+  { id: 'display', name: 'Vazirmatn Display', folder: 'thmanyahserifdisplay', variable: '--dsh-persian-vazirfont-display' }
 ]
 /** The app's own stack, kept behind every family so a missing glyph still lands. */
 const FONT_FALLBACK = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif'
@@ -161,7 +161,7 @@ function serveFont(req, res) {
 
 const FONT_CSS = FONT_FACES.length === 0 ? '' : (() => {
   const families = FONT_FAMILIES.filter((family) => FONT_FACES.some((face) => face.family === family))
-  const lines = ['/* dsh-arabic — thmanyah typography, in three roles. See fonts/README.md. */']
+  const lines = ['/* dsh-persian-vazirfont — Vazirmatn typography, in three roles. See fonts/README.md. */']
   for (const face of FONT_FACES) {
     lines.push('@font-face {')
     lines.push("  font-family: '" + face.family.name + "';")
@@ -199,30 +199,30 @@ const FONT_CSS = FONT_FACES.length === 0 ? '' : (() => {
     lines.push('')
     lines.push('/* Long-form reading: markdown paragraphs, list items and quotations. */')
     lines.push('html:root :is(p, li, blockquote, dd) {')
-    lines.push('  font-family: var(' + APP_TEXT_FONT + ', var(--dsh-arabic-serif-text)), var(--dsh-arabic-serif-text);')
+    lines.push('  font-family: var(' + APP_TEXT_FONT + ', var(--dsh-persian-vazirfont-serif-text)), var(--dsh-persian-vazirfont-serif-text);')
     lines.push('}')
   }
   if (families.some((family) => family.id === 'display')) {
     lines.push('')
     lines.push('/* Headings wear the display cut. */')
     lines.push('html:root :is(h1, h2, h3, h4, h5, h6) {')
-    lines.push('  font-family: var(' + APP_TEXT_FONT + ', var(--dsh-arabic-display)), var(--dsh-arabic-display);')
+    lines.push('  font-family: var(' + APP_TEXT_FONT + ', var(--dsh-persian-vazirfont-display)), var(--dsh-persian-vazirfont-display);')
     lines.push('}')
   }
   lines.push('')
   return lines.join('\n')
 })()
 
-const MARK = 'data-dsh-arabic-bidi'
-const STYLE_MARK = 'dsh-arabic'
-const INSTALL_FLAG = '__dshArabicInstalled'
+const MARK = 'data-dsh-persian-vazirfont-bidi'
+const STYLE_MARK = 'dsh-persian-vazirfont'
+const INSTALL_FLAG = '__dshPersianVazirFontInstalled'
 
 const DIRECTION_CSS = `
-/* dsh-arabic — direction is decided per block by prose dominance, not by the
+/* dsh-persian-vazirfont — direction is decided per block by prose dominance, not by the
    first strong character. The marker attribute means "we set the direction";
    direction and unicode-bidi are declared here as well as written as the dir
    attribute, so the intent is readable in the stylesheet too. */
-[data-dsh-arabic-bidi="1"] {
+[data-dsh-persian-vazirfont-bidi="1"] {
   direction: rtl;
   unicode-bidi: isolate;
   text-align: start;
@@ -233,10 +233,10 @@ pre,
 code,
 kbd,
 samp,
-[data-dsh-arabic-bidi="1"] pre,
-[data-dsh-arabic-bidi="1"] code,
-[data-dsh-arabic-bidi="1"] kbd,
-[data-dsh-arabic-bidi="1"] samp {
+[data-dsh-persian-vazirfont-bidi="1"] pre,
+[data-dsh-persian-vazirfont-bidi="1"] code,
+[data-dsh-persian-vazirfont-bidi="1"] kbd,
+[data-dsh-persian-vazirfont-bidi="1"] samp {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
@@ -268,41 +268,41 @@ input[dir="rtl"] {
      data/shimmer-pins.json records what this was verified against;
    - the locale gate. html:lang(ar) works because the app points the html lang
      attribute at the active locale — the right semantic source. The
-     data-dsh-arabic-locale attribute is ours, written by the browser half from the
+     data-dsh-persian-vazirfont-locale attribute is ours, written by the browser half from the
      same locale snapshot, so a change upstream cannot quietly kill the mirror. */
 html:lang(ar) :is(.sweep, [class*="_sweep_"]),
-[data-dsh-arabic-locale="ar"] :is(.sweep, [class*="_sweep_"]) {
-  animation-name: dsh-arabic-shimmer-sweep;
+[data-dsh-persian-vazirfont-locale="ar"] :is(.sweep, [class*="_sweep_"]) {
+  animation-name: dsh-persian-vazirfont-shimmer-sweep;
   transform: translateX(100%);
   mask-image: linear-gradient(75deg, transparent 0%, black 40% 60%, transparent 100%);
 }
 html:lang(ar) :is(.highlight, [class*="_highlight_"]),
-[data-dsh-arabic-locale="ar"] :is(.highlight, [class*="_highlight_"]) {
-  animation-name: dsh-arabic-shimmer-highlight;
+[data-dsh-persian-vazirfont-locale="ar"] :is(.highlight, [class*="_highlight_"]) {
+  animation-name: dsh-persian-vazirfont-shimmer-highlight;
   transform: translateX(-100%);
 }
-@keyframes dsh-arabic-shimmer-sweep {
+@keyframes dsh-persian-vazirfont-shimmer-sweep {
   0% { transform: translateX(100%); }
   66.6667%, 100% { transform: translateX(-100%); }
 }
-@keyframes dsh-arabic-shimmer-highlight {
+@keyframes dsh-persian-vazirfont-shimmer-highlight {
   0% { transform: translateX(-100%); }
   66.6667%, 100% { transform: translateX(100%); }
 }
 
 /* Keep LTR chrome inside an RTL block from inheriting RTL flow. */
-[data-dsh-arabic-bidi="1"] button,
-[data-dsh-arabic-bidi="1"] input,
-[data-dsh-arabic-bidi="1"] select,
-[data-dsh-arabic-bidi="1"] [role="button"] {
+[data-dsh-persian-vazirfont-bidi="1"] button,
+[data-dsh-persian-vazirfont-bidi="1"] input,
+[data-dsh-persian-vazirfont-bidi="1"] select,
+[data-dsh-persian-vazirfont-bidi="1"] [role="button"] {
   unicode-bidi: isolate;
 }
 `
 
 /** Runs in the page. Serialized with toString(), so it must be self-contained. */
-function dshArabicClient() {
-  var MARK = 'data-dsh-arabic-bidi'
-  var INPUT_MARK = 'data-dsh-arabic-input'
+function dshPersianVazirFontClient() {
+  var MARK = 'data-dsh-persian-vazirfont-bidi'
+  var INPUT_MARK = 'data-dsh-persian-vazirfont-input'
   /**
    * What this layer last wrote into `dir`, per element. Releasing a block must
    * take back only the direction we wrote: if the app wrote its own value
@@ -310,9 +310,9 @@ function dshArabicClient() {
    * `dir="rtl"` on sight alone.
    */
   var DIR_OWNED = typeof WeakMap === 'function' ? new WeakMap() : null
-  var STYLE_ID = 'dsh-arabic-style'
-  var STORE_KEY = 'dsh-arabic:rtl'
-  var INSTALL_FLAG = '__dshArabicInstalled'
+  var STYLE_ID = 'dsh-persian-vazirfont-style'
+  var STORE_KEY = 'dsh-persian-vazirfont:rtl'
+  var INSTALL_FLAG = '__dshPersianVazirFontInstalled'
 
   // Strong RTL scripts: Hebrew, Arabic, Syriac, Thaana, NKo, Samaritan,
   // Arabic Extended-A and the Arabic presentation forms. Persian and Urdu sit
@@ -457,7 +457,7 @@ function dshArabicClient() {
      * keeps the row optional.
      */
     function ensureStyle() {
-      var css = window.__dshArabicCss || ''
+      var css = window.__dshPersianVazirFontCss || ''
       try {
         var present = document.querySelectorAll('style')
         for (var i = 0; i < present.length; i++) {
@@ -1067,14 +1067,14 @@ function dshArabicClient() {
         unmarkAll()
       }
       try {
-        window.dispatchEvent(new CustomEvent('dsh-arabic:change', { detail: { enabled: enabled } }))
+        window.dispatchEvent(new CustomEvent('dsh-persian-vazirfont:change', { detail: { enabled: enabled } }))
       } catch (err) {}
       return enabled
     }
 
     // Public face: used by this plugin's own settings row, by the tests, and by
     // anyone who wants to script the layer. Kept tiny on purpose.
-    window.__dshArabic = {
+    window.__dshPersianVazirFont = {
       isEnabled: function () { return enabled },
       setEnabled: setEnabled,
       toggle: function () { return setEnabled(!enabled) },
@@ -1097,11 +1097,11 @@ const CSS = FONT_CSS + DIRECTION_CSS
  * build came from. The version is there so a page console can answer "which copy
  * is actually running" — during the font work that question was guesswork.
  */
-const CLIENT_TEXT = 'window.__dshArabicCss=' + JSON.stringify(CSS) + ';(' + dshArabicClient.toString() + ')();' +
-  'try{window.__dshArabic.version=' + JSON.stringify(VERSION) + '}catch(err){}'
+const CLIENT_TEXT = 'window.__dshPersianVazirFontCss=' + JSON.stringify(CSS) + ';(' + dshPersianVazirFontClient.toString() + ')();' +
+  'try{window.__dshPersianVazirFont.version=' + JSON.stringify(VERSION) + '}catch(err){}'
 
 export default {
-  name: 'dsh-arabic',
+  name: 'dsh-persian-vazirfont',
 
   apply(root) {
     root.on('webserver/index-inject', (table) => {
@@ -1129,7 +1129,7 @@ export default {
         root.inject(['webServer'], (webCtx) => {
           webCtx.effect(
             () => webCtx.webServer.register({ kind: 'prefix', path: FONT_ROUTE, handler: serveFont }),
-            'dsh-arabic: font route'
+            'dsh-persian-vazirfont: font route'
           )
         })
       } catch (err) {

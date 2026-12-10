@@ -48,14 +48,17 @@ try {
   check('package.json parses', false, String(error?.message ?? error))
 }
 if (manifest) {
-  check('package name is dsh-arabic', manifest.name === 'dsh-arabic', String(manifest.name))
+  check('package name is dsh-persian-vazirfont', manifest.name === 'dsh-persian-vazirfont', String(manifest.name))
   check(
     'bundle patch declared',
     manifest.dsh?.bundle?.patch === './cordis.patch.yml',
     String(manifest.dsh?.bundle?.patch),
   )
   const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8')
-  check('patch inserts the dsh-arabic row', /name:\s*dsh-arabic/.test(patch))
+  check('patch inserts the dsh-persian-vazirfont row', /name:\s*dsh-persian-vazirfont/.test(patch))
+  const indexSource = readFileSync(join(root, 'index.js'), 'utf8')
+  check("font route is '/dsh-persian-vazirfont/fonts'", indexSource.includes("'/dsh-persian-vazirfont/fonts'"))
+  check('no legacy dsh-arabic font route remains', !indexSource.includes('/dsh-arabic/fonts'))
 }
 
 try {

@@ -1,12 +1,12 @@
 # DSH-Persian-VazirFont
 
-The `dsh-arabic` bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack — with its bundled fonts replaced by **Vazirmatn v33.003**. The same Vazirmatn face (weights 400/500/700) serves the interface, long-form reading text, and headings.
+The `dsh-persian-vazirfont` bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack — with its bundled fonts replaced by **Vazirmatn v33.003**. The same Vazirmatn face (weights 400/500/700) serves the interface, long-form reading text, and headings.
 
 Repository: https://github.com/mtitc-ir/DSH-Persian-VazirFont
 
 **Jump to:** [Install](#install) · [Updating](#updating) · [Configuration](docs/CONFIGURATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Architecture](docs/ARCHITECTURE.md)
 
-The payload is the upstream `dsh-arabic` package at version 0.4.6 ([SMSMy/dsh-arabic](https://github.com/SMSMy/dsh-arabic), MIT), with one substitution: the thmanyah woff2 files are replaced, unmodified and renamed to the filenames the upstream loader expects, by the corresponding Vazirmatn v33.003 faces. Everything else — the RTL/bidi layer, the Arabic language pack, the font-serving route — is the upstream bundle working as shipped. No build step exists or is needed: `index.js` and `lib/client.js` are committed artifacts, loaded directly.
+The payload is the upstream bundle package at version 0.4.6 ([SMSMy/dsh-arabic](https://github.com/SMSMy/dsh-arabic), MIT), renamed for this project to `dsh-persian-vazirfont` 1.0.0, with one substitution: the thmanyah woff2 files are replaced, unmodified and renamed to the filenames the upstream loader expects, by the corresponding Vazirmatn v33.003 faces. Everything else — the RTL/bidi layer, the Arabic language pack, the font-serving route — is the upstream bundle working as shipped. No build step exists or is needed: `index.js` and `lib/client.js` are committed artifacts, loaded directly.
 
 ## What it does
 
@@ -14,13 +14,13 @@ Three layers, one bundle row:
 
 1. **Bidi-safe RTL rendering.** Direction is decided per block by word dominance, not by the first strong character, and splitting happens on spaces only — so `@deepseek-ai/dsh` counts as one word, and a sentence like `Error: <Arabic words>` still goes RTL while `dir="auto"` would not. This layer works with any UI language.
 2. **Arabic UI language pack.** The client half (`lib/client.js`) registers the translations in `locales/ar.json` through the official locale service. (It is Arabic data: that is the language pack working as designed, not documentation.)
-3. **Vazirmatn fonts.** The host half serves nine woff2 files — three roles × weights 400/500/700 — from the app's own server under `/dsh-arabic/fonts/v0.4.6/…`, and binds them to the UI text, reading text, and headings. Because all three roles use the same face, the nine files contain three distinct hashes, one per weight; `scripts/verify.mjs` asserts that shape.
+3. **Vazirmatn fonts.** The host half serves nine woff2 files — three roles × weights 400/500/700 — from the app's own server under `/dsh-persian-vazirfont/fonts/v1.0.0/…`, and binds them to the UI text, reading text, and headings. Because all three roles use the same face, the nine files contain three distinct hashes, one per weight; `scripts/verify.mjs` asserts that shape.
 
 | Role folder | Bound to | UI role |
 |---|---|---|
-| `fonts/thmanyahsans/` | `--dsh-arabic-sans` → `--dsw-font-family` | interface default: chrome, tags, buttons, small text |
-| `fonts/thmanyahseriftext/` | `--dsh-arabic-serif-text` → `p, li, blockquote, dd` | long-form reading: paragraphs, lists, quotes |
-| `fonts/thmanyahserifdisplay/` | `--dsh-arabic-display` → `h1`–`h6` | headings |
+| `fonts/thmanyahsans/` | `--dsh-persian-vazirfont-sans` → `--dsw-font-family` | interface default: chrome, tags, buttons, small text |
+| `fonts/thmanyahseriftext/` | `--dsh-persian-vazirfont-serif-text` → `p, li, blockquote, dd` | long-form reading: paragraphs, lists, quotes |
+| `fonts/thmanyahserifdisplay/` | `--dsh-persian-vazirfont-display` → `h1`–`h6` | headings |
 
 Folder and file names are the upstream load-bearing contract; the contents are Vazirmatn. See [fonts/VAZIRMATN.md](fonts/VAZIRMATN.md).
 
@@ -75,7 +75,7 @@ The `.cmd` wrappers exist because the default Windows execution policy blocks un
 
 ```
 plugin_manager install_bundle  target: <absolute path to this directory>
-plugin_manager set_bundle      target: dsh-arabic  enabled: true
+plugin_manager set_bundle      target: dsh-persian-vazirfont  enabled: true
 ```
 
 The first installs, the second only repairs the activation entry.
@@ -92,7 +92,7 @@ irm https://raw.githubusercontent.com/mtitc-ir/DSH-Persian-VazirFont/main/instal
 
 From a checkout, `.\update.cmd` (or `.\install.ps1 -Update`) does the same: `git pull --ff-only`, then `dsh plugin remove` + `add` so DSH builds a new module generation, then re-registers the bundle. Reload with Ctrl+Shift+R; restart if the old fonts are still on screen.
 
-The install is a link, not a copy: the profile points at the checkout, so the checkout is the installed code. Do not move or delete it afterwards; re-run the one-liner from the new location if you do. There is no build step and no stored settings to preserve — this bundle keeps no state of its own. (One caveat: reinstalling `dsh-arabic` from npm restores the upstream thmanyah fonts; re-run `.\install.cmd` from this checkout to get Vazirmatn back. See [Troubleshooting](docs/TROUBLESHOOTING.md#thmanyah-fonts-are-back-after-an-update).)
+The install is a link, not a copy: the profile points at the checkout, so the checkout is the installed code. Do not move or delete it afterwards; re-run the one-liner from the new location if you do. There is no build step and no stored settings to preserve — this bundle keeps no state of its own. (One caveat: reinstalling `dsh-persian-vazirfont` from npm restores the upstream thmanyah fonts; re-run `.\install.cmd` from this checkout to get Vazirmatn back. See [Troubleshooting](docs/TROUBLESHOOTING.md#thmanyah-fonts-are-back-after-an-update).)
 
 ## Configuration
 
@@ -100,9 +100,9 @@ One environment variable, nothing persisted:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DSH_ARABIC_FONTS` | the bundle's `fonts/` | font directory the host half reads; point at an empty folder to opt out of bundled fonts entirely |
+| `DSH_PERSIAN_VAZIRFONT_FONTS` | the bundle's `fonts/` | font directory the host half reads; point at an empty folder to opt out of bundled fonts entirely |
 
-Plus three CSS variables (`--dsh-arabic-sans`, `--dsh-arabic-serif-text`, `--dsh-arabic-display`) you can override in DevTools or a user stylesheet. Full reference: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+Plus three CSS variables (`--dsh-persian-vazirfont-sans`, `--dsh-persian-vazirfont-serif-text`, `--dsh-persian-vazirfont-display`) you can override in DevTools or a user stylesheet. Full reference: [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Verify the payload
 
@@ -132,7 +132,7 @@ docs/                  INSTALL / CONFIGURATION / TROUBLESHOOTING / ARCHITECTURE
 
 ## Notes and limits
 
-- **The package name is load-bearing.** It stays `dsh-arabic`: the patch row resolves by that name, and the font route `/dsh-arabic/fonts` is hard-coded in `index.js`. Renaming requires changing both, together.
+- **The package name is load-bearing.** It stays `dsh-persian-vazirfont`: the patch row resolves by that name, and the font route `/dsh-persian-vazirfont/fonts` is hard-coded in `index.js`. Renaming requires changing both, together.
 - **Serverless compositions get no bundled fonts.** The font route needs the app's web server (Desktop and `dsh web` have one); otherwise the browser falls back to the harness stack. The RTL layer and language pack are unaffected.
 - **Reinstalling from npm restores thmanyah.** The upstream package overwrites the linked font files with its own. Re-run `.\install.cmd` from this checkout afterwards.
 - **Your Settings → General font wins.** That is by design (upstream since DSH 0.2.1): the bundle stands behind `--dsh-font-family-text`, never over it.
@@ -144,13 +144,13 @@ docs/                  INSTALL / CONFIGURATION / TROUBLESHOOTING / ARCHITECTURE
 | | |
 |---|---|
 | [INSTALL.md](docs/INSTALL.md) | every install path, what the installer changes, how to undo it |
-| [CONFIGURATION.md](docs/CONFIGURATION.md) | `DSH_ARABIC_FONTS`, CSS variables, precedence, resetting |
+| [CONFIGURATION.md](docs/CONFIGURATION.md) | `DSH_PERSIAN_VAZIRFONT_FONTS`, CSS variables, precedence, resetting |
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | symptom-first: nothing appears, fonts unchanged, thmanyah is back, installer refusals |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | module format, the two halves, the font layer, load-bearing rules |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | setup, verification, conventions, what gets declined |
 | [CHANGELOG.md](CHANGELOG.md) | what changed and why |
 | [NOTICE.md](NOTICE.md) | provenance, licensing (read before redistributing) |
-| [README.en.md](README.en.md) | upstream bundle documentation (English) |
+| [Upstream project](https://github.com/SMSMy/dsh-arabic) | the original bundle and its English documentation |
 
 ## Credits
 

@@ -21,15 +21,15 @@ At host boot, `index.js` lists the weights that exist and registers one `@font-f
 per weight pointing at a route on the app's own web server:
 
 ```
-/dsh-arabic/fonts/v<version>/thmanyahsans/thmanyahsans-Regular.woff2
+/dsh-persian-vazirfont/fonts/v<version>/thmanyahsans/thmanyahsans-Regular.woff2
 ```
 
 It then defines three variables and binds them to their roles:
 
 ```
---dsh-arabic-sans         → --dsw-font-family      (default interface font)
---dsh-arabic-serif-text   → p, li, blockquote, dd  (reading text)
---dsh-arabic-display      → h1…h6                  (headings)
+--dsh-persian-vazirfont-sans         → --dsw-font-family      (default interface font)
+--dsh-persian-vazirfont-serif-text   → p, li, blockquote, dd  (reading text)
+--dsh-persian-vazirfont-display      → h1…h6                  (headings)
 ```
 
 Since DSH 0.2.1, each of the three also stands behind the app's own
@@ -50,9 +50,9 @@ through to the app's own stack as if the layer did not exist.
 
 | Goal | How |
 |---|---|
-| The app's original font stack entirely | Point `DSH_ARABIC_FONTS` at an **empty** directory — no `@font-face`, no variables |
-| Your own copy of the fonts | A folder with the same structure (`thmanyahsans/…`), point `DSH_ARABIC_FONTS` at it |
-| Swap a role (e.g. no serif for paragraphs) | In devtools: `--dsh-arabic-serif-text: var(--dsh-arabic-sans)` |
+| The app's original font stack entirely | Point `DSH_PERSIAN_VAZIRFONT_FONTS` at an **empty** directory — no `@font-face`, no variables |
+| Your own copy of the fonts | A folder with the same structure (`thmanyahsans/…`), point `DSH_PERSIAN_VAZIRFONT_FONTS` at it |
+| Swap a role (e.g. no serif for paragraphs) | In devtools: `--dsh-persian-vazirfont-serif-text: var(--dsh-persian-vazirfont-sans)` |
 
 ## License
 

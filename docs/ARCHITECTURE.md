@@ -12,8 +12,8 @@
 
 | File | Role |
 |---|---|
-| `package.json` | Bundle manifest. Declares `dsh.bundle.patch`; the package name is `dsh-arabic`. |
-| `cordis.patch.yml` | Inserts the single host row `id: dsh-arabic`, `name: dsh-arabic`. |
+| `package.json` | Bundle manifest. Declares `dsh.bundle.patch`; the package name is `dsh-persian-vazirfont`. |
+| `cordis.patch.yml` | Inserts the single host row `id: dsh-persian-vazirfont`, `name: dsh-persian-vazirfont`. |
 | `index.js` | Host half: bidi/RTL decoration for the Web/Desktop index, and the font layer (discovers weights, serves `@font-face` rules). |
 | `lib/client.js` | Client half: registers the Arabic language pack through the official locale service. |
 | `locales/ar.json` | Arabic UI translations (functional data, not documentation). |
@@ -44,11 +44,11 @@ Installing a bundle into a profile is two steps, and the installer performs both
 ## The font layer
 
 At host boot, `index.js` lists the font files that exist (default: the bundle's
-`fonts/` directory; override with `DSH_ARABIC_FONTS`), and for each weight
+`fonts/` directory; override with `DSH_PERSIAN_VAZIRFONT_FONTS`), and for each weight
 registers an `@font-face` whose URL is served by the app's own web server:
 
 ```
-/dsh-arabic/fonts/v<version>/<role>/<file>
+/dsh-persian-vazirfont/fonts/v<version>/<role>/<file>
 ```
 
 `<version>` comes from this package's `package.json`, so a release never serves
@@ -80,16 +80,16 @@ word), and works with any UI language.
   404 and the browser falls through to the app's own font stack. The failure
   mode is "no font layer", never a broken page.
 - **Missing weights:** the host registers only the weights it finds on disk.
-  A partial `DSH_ARABIC_FONTS` directory degrades to fewer faces instead of
+  A partial `DSH_PERSIAN_VAZIRFONT_FONTS` directory degrades to fewer faces instead of
   failing boot.
 - **Installer failures:** manifest writes are preceded by timestamped backups;
   a failed registration restores the manifest from the backup.
 
 ## Rules that are load-bearing
 
-1. **The package name stays `dsh-arabic`.** The bundle patch row resolves the
+1. **The package name stays `dsh-persian-vazirfont`.** The bundle patch row resolves the
    package by that name from the profile's `node_modules`.
-2. **The font route stays `/dsh-arabic/fonts`.** It is hard-coded in
+2. **The font route stays `/dsh-persian-vazirfont/fonts`.** It is hard-coded in
    `index.js` (`FONT_ROUTE`). Renaming the package without changing both the
    patch row and the route breaks font serving silently (404 → fallback).
 3. **Font folder and file names stay as upstream expects**
