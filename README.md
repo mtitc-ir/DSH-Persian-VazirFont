@@ -1,12 +1,14 @@
 # DSH-Persian-VazirFont
 
-The `dsh-persian-vazirfont` bundle for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) — bidi-safe RTL rendering for mixed Arabic/English content plus a full Arabic UI language pack — with its bundled fonts replaced by **Vazirmatn v33.003**. The same Vazirmatn face (weights 400/500/700) serves the interface, long-form reading text, and headings.
+Persian and Arabic reading for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): bidi-safe RTL rendering for mixed right-to-left and English content, a full Arabic UI language pack, **Vazirmatn v33.003** fonts for the interface, long-form reading text and headings, and a theme-aware color scale for prose.
+
+![Right-to-left Persian reading text with a turquoise-to-gold heading scale, a gold quote accent and a turquoise code block](docs/preview.svg)
 
 Repository: https://github.com/mtitc-ir/DSH-Persian-VazirFont
 
 **Jump to:** [Install](#install) · [Updating](#updating) · [Configuration](docs/CONFIGURATION.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Architecture](docs/ARCHITECTURE.md)
 
-The payload is the upstream bundle package at version 0.4.6 ([SMSMy/dsh-arabic](https://github.com/SMSMy/dsh-arabic), MIT), renamed for this project to `dsh-persian-vazirfont` 1.0.0, with one substitution: the thmanyah woff2 files are replaced, unmodified and renamed to the filenames the upstream loader expects, by the corresponding Vazirmatn v33.003 faces. Everything else — the RTL/bidi layer, the Arabic language pack, the font-serving route — is the upstream bundle working as shipped. No build step exists or is needed: `index.js` and `lib/client.js` are committed artifacts, loaded directly.
+No build step exists or is needed: `index.js` and `lib/client.js` are committed artifacts, loaded directly. Provenance and licensing are in [NOTICE.md](NOTICE.md).
 
 ## What it does
 
@@ -130,6 +132,8 @@ cordis.patch.yml       inserts the bundle row
 locale/en.json         Plugin Manager display metadata
 icon.svg               original artwork
 docs/                  INSTALL / CONFIGURATION / TROUBLESHOOTING / ARCHITECTURE
+docs/DETAIL.md         Plugin Manager detail page (one feature image)
+docs/preview.svg       feature image, shared by the detail page and this README
 ```
 
 ## Notes and limits
@@ -152,8 +156,7 @@ docs/                  INSTALL / CONFIGURATION / TROUBLESHOOTING / ARCHITECTURE
 | [CONTRIBUTING.md](CONTRIBUTING.md) | setup, verification, conventions, what gets declined |
 | [CHANGELOG.md](CHANGELOG.md) | what changed and why |
 | [NOTICE.md](NOTICE.md) | provenance, licensing (read before redistributing) |
-| [Upstream project](https://github.com/SMSMy/dsh-arabic) | the original bundle and its English documentation |
 
 ## Credits
 
-The bundle, its RTL layer and language pack are the work of [SMSMy](https://github.com/SMSMy/dsh-arabic) (MIT). The Vazirmatn faces are the work of the [Vazirmatn project](https://github.com/rastikerdar/vazirmatn) (SIL Open Font License 1.1). This repository packages that installed payload for transfer to another Harness and adds the installer suite and documentation set. See [NOTICE.md](NOTICE.md) for the full licensing position.
+The bundle, its RTL layer and language pack are the work of [SMSMy](https://github.com/SMSMy/dsh-arabic) (MIT), packaged here from the installed `dsh-arabic@0.4.6` payload and renamed to `dsh-persian-vazirfont`. The Vazirmatn faces are the work of the [Vazirmatn project](https://github.com/rastikerdar/vazirmatn) (SIL Open Font License 1.1). This repository adds the Vazirmatn substitution, the installer suite, the color scale, the Plugin Manager metadata and the documentation set. See [NOTICE.md](NOTICE.md) for the full licensing position.

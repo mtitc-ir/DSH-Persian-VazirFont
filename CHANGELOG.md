@@ -1,40 +1,32 @@
 # Changelog
 
-Notable changes, newest first. This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure. The package versions independently (`1.0.0` since the rename below); its payload code is the upstream bundle at 0.4.6 with the Vazirmatn font substitution.
+Notable changes, newest first. This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure and [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-12
 
-### Changed — renamed to `dsh-persian-vazirfont` 1.0.0
-
-This project is no longer published under the upstream bundle's name. Everywhere it refers to **this** package, the old identity is replaced:
-
-- package name `dsh-arabic` → `dsh-persian-vazirfont`; version `0.4.6` → `1.0.0` (the payload remains the upstream 0.4.6 code with the Vazirmatn substitution);
-- font route `/dsh-arabic/fonts/v0.4.6/…` → `/dsh-persian-vazirfont/fonts/v1.0.0/…` (`FONT_ROUTE` in `index.js`), cordis row id/name, and the installer's package name;
-- internal tokens renamed consistently in `index.js` and `lib/client.js`: CSS variables `--dsh-persian-vazirfont-*`, `data-dsh-persian-vazirfont-*` attributes, the `dsh-persian-vazirfont:change` event, style id, animation names, and the `__dshPersianVazirFont*` window globals — plus the env var, now `DSH_PERSIAN_VAZIRFONT_FONTS`, and the `@font-face` family names (Vazirmatn Sans/Text/Display);
-- `scripts/verify.mjs` now also asserts the new font route and the absence of the legacy one. The persisted RTL toggle key changed with the rename, so that one preference resets on first load.
-- **Text color scale.** Prose is now color-differentiated instead of uniformly foreground-colored: headings step turquoise (`#0d9488`) → blue (`#2563eb`) → gold (`#b45309`) by level with a turquoise→gold gradient on h1, links take turquoise with a gold underline, quotations and inline code take gold tints, code blocks a turquoise tint, `strong`/`em` accent tints. All colors derive from three `--dsh-persian-vazirfont-accent*` variables mixed with the text color (`color-mix`), so the scale adapts to light/dark themes and can be re-skinned by overriding the variables. See [CONFIGURATION.md](docs/CONFIGURATION.md#text-colors).
-- **Stronger color scale.** The first pass read pale on dark surfaces: the base colors were deep (teal-600/blue-600/amber-700) and every element blended 40–70% accent into the (near-white) text color, which desaturates toward pastel. Bases are now vivid (turquoise `#14b8a6`, blue `#3b82f6`, amber `#d97706`) and blends run 85–95% for headings/links/emphasis, so the hues stay saturated on both themes.
-- **Theme-aware, wider color scale.** The client half now measures the rendered page background and publishes `data-dsh-persian-vazirfont-theme` on `<html>` (kept in sync via a mutation observer on the theme's attributes and the OS color-scheme query), and the stylesheet swaps its three bases per surface: `#0d9488`/`#2563eb`/`#b45309` on a light page, `#2dd4bf`/`#60a5fa`/`#fbbf24` on a dark one. Mix shares were raised to 90–96% so hues stay saturated instead of washing out to pastel. Coverage grew from a dozen selectors to the full prose vocabulary: `dt`, `figcaption`, `kbd`, `samp`, `var`, `cite`, `q`, `abbr[title]`, `ins`, `del`, `summary`/`details`, `legend`, `u`, `sub`/`sup`, zebra-striped table rows, nested blockquotes and depth-stepped list markers; inline code inside `pre` resets to inherit.
-- **Installer clone fix.** `install.ps1` aborted with `NativeCommandError` when git wrote `Cloning into ...` to stderr under Windows PowerShell 5.1 (`$ErrorActionPreference='Stop'` turns native stderr into a terminating error). The clone call — and, for the same reason, `Invoke-Node` in install.ps1 and both native calls in uninstall.ps1 — now relax the preference around the call and judge by exit code. A partial checkout left by an interrupted clone is detected (`.git` skeleton, no `package.json`) and cleared before re-cloning, so re-running the one-liner after that failure recovers on its own.
-- **Legacy-name migration in the installer.** A profile upgraded in place from the upstream bundle still lists `dsh-arabic` next to `dsh-persian-vazirfont`, loading both copies and keeping the old font route alive. The installer now detects that state and, in the same run, unregisters and unlinks the legacy name (with a manifest backup). The upstream optional `@deepseek-ai/dsh` peer dependency was dropped from `package.json` — nothing imports it — which also silences the pnpm peer warning printed on every `link:` install.
-- The upstream English manual (`README.en.md`) was dropped from this repository: it documents the old package name. This repository's README + `docs/` describe the renamed package; the upstream manual remains at the upstream repository.
-
-The old name legitimately remains only where it denotes the **upstream** project itself: the upstream repository link and the npm restore command in the troubleshooting docs.
+First release of the renamed package, prepared for the DSH plugin marketplace.
 
 ### Added
 
-- **Documentation set** modeled on the `DSH-statusline` repository: a full README (install one-liner, updating, configuration, structure, notes and limits), `docs/INSTALL.md`, `docs/CONFIGURATION.md`, `docs/TROUBLESHOOTING.md`, `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, and `NOTICE.md`. All documentation is English.
-- **One-command PowerShell installer** (`install.ps1`, `install.cmd`, `update.cmd`) in the same pattern as `DSH-statusline`: finds the profile and the DSH CLI/runtime without PATH assumptions, clones or downloads a checkout when none is linked, links the package, registers it in `dsh.profile.bundles`, repairs a lost bundle entry and a UTF-8 BOM on the profile manifest, keeps timestamped manifest backups, and supports `-DryRun`. `uninstall.ps1`/`uninstall.cmd` reverse it.
+- **Documentation set** modeled on the `DSH-statusline` repository: a full README (install one-liner, updating, configuration, structure, notes and limits), `docs/INSTALL.md`, `docs/CONFIGURATION.md`, `docs/TROUBLESHOOTING.md`, `docs/ARCHITECTURE.md`, `CONTRIBUTING.md` and `NOTICE.md`. All documentation is English.
+- **One-command PowerShell installer** (`install.ps1`, `install.cmd`, `update.cmd`): finds the profile and the DSH CLI/runtime without PATH assumptions, clones or downloads a checkout when none is linked, links the package, registers it in `dsh.profile.bundles`, repairs a lost bundle entry and a UTF-8 BOM on the profile manifest, keeps timestamped manifest backups, and supports `-DryRun`. `uninstall.ps1`/`uninstall.cmd` reverse it.
 - **`scripts/register.mjs`** — add/remove the bundle name in a profile manifest (the activation half of a bundle install, which has no CLI of its own).
-- **`scripts/verify.mjs`** — offline payload check: required files, manifest/patch agreement, locale parsing, and the font hash shape (nine woff2 files, three distinct hashes).
-- **CI workflow** running syntax checks and `scripts/verify.mjs` on every push and pull request.
-- English Plugin Manager display metadata (`locale/en.json`) and an original `icon.svg`, exported from the package.
+- **`scripts/verify.mjs`** — offline payload check: required files, manifest/patch agreement, locale parsing, the font hash shape (nine woff2 files, three distinct hashes, one per weight) and the theme-aware color scale.
+- **Theme-aware color scale** for prose: headings step turquoise → blue → gold by level with a gradient on h1, links take turquoise with a gold underline, quotations and inline code take gold tints, code blocks a turquoise tint, plus accents for `strong`/`em`, lists, tables, `kbd`, `mark`, `del`/`ins`, details, captions and the rest of the prose vocabulary. Every color derives from three `--dsh-persian-vazirfont-accent*` variables mixed with the text color; the client half measures the page surface and swaps the bases per theme, so the same scale reads on light and dark pages.
+- **Plugin Manager metadata** (`locale/en.json`) with a detail page (`docs/DETAIL.md`) and an original feature image (`docs/preview.svg`), an original `icon.svg`, and a **CI workflow** running syntax checks and `scripts/verify.mjs` on every push and pull request.
 
 ### Changed
 
-- `README.md` is now this bundle's own English manual; the upstream English documentation was removed in the rename below (it documented the old package name) and remains at the upstream repository.
-- `fonts/README.md` is English-only (the Arabic section of the upstream file was dropped; the English section was kept and extended).
-- `package.json` repointed at this repository (homepage/repository/bugs), with additive `exports`/`files` entries for the icon, locale, docs, scripts and installers. (Name and version were still the upstream ones at that point; the rename to `dsh-persian-vazirfont` 1.0.0 is recorded above — see ARCHITECTURE.md for why both are load-bearing.)
+- Renamed the package to `dsh-persian-vazirfont` 1.0.0: package name, version, font route (`/dsh-persian-vazirfont/fonts/v1.0.0/…`), cordis row id/name, installer package name, CSS variables (`--dsh-persian-vazirfont-*`), data attributes, the `dsh-persian-vazirfont:change` event, style id, animation names, window globals (`__dshPersianVazirFont*`), the env var (`DSH_PERSIAN_VAZIRFONT_FONTS`) and the `@font-face` family names. The persisted RTL toggle key changed with the rename, so that one preference resets on first load.
+- Dropped the upstream optional `@deepseek-ai/dsh` peer dependency: nothing imports it, and pnpm warns on every `link:` install otherwise.
+- `README.md` is now this bundle's own English manual and describes the package as its own product; the upstream English manual (`README.en.md`) was dropped because it documents the old package name, and remains at the upstream repository. `fonts/README.md` is English-only.
+- `package.json` is repointed at this repository (homepage/repository/bugs), with additive `exports`/`files` entries for the icon, locale, docs, scripts and installers.
+
+### Fixed
+
+- `install.ps1` aborted with `NativeCommandError` when git wrote `Cloning into ...` to stderr under Windows PowerShell 5.1 (`$ErrorActionPreference='Stop'` turns native stderr into a terminating error). The clone call — and, for the same reason, `Invoke-Node` in `install.ps1` and both native calls in `uninstall.ps1` — now relax the preference around the call and judge by exit code. A partial checkout left by an interrupted clone (`.git` skeleton, no `package.json`) is detected and cleared before re-cloning, so re-running the one-liner after that failure recovers on its own.
+- A profile upgraded in place from the upstream bundle still listed `dsh-arabic` next to `dsh-persian-vazirfont`, loading both copies and keeping the old font route alive. The installer now detects that state and, in the same run, unregisters and unlinks the legacy name (with a manifest backup).
+- `uninstall.ps1 -DryRun` no longer requires `dsh` on PATH.
 
 ## [2026-12-10] — initial transfer bundle
 

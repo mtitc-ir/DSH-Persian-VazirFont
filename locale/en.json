@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Arabic RTL with Vazirmatn fonts",
-    "description": "Bidi-safe RTL rendering for mixed Arabic/English content and a full Arabic UI language pack, with Vazirmatn v33.003 serving the interface, reading text, and headings."
+    "title": "Persian VazirFont",
+    "description": "Persian and Arabic reading for DeepSeek Harness: bidi-safe RTL rendering, a full Arabic UI language pack, Vazirmatn v33.003 fonts for interface, reading text and headings, and a theme-aware color scale for prose. Enable it from Settings > Plugins, then pick Arabic/Persian in the UI language setting. The code font is untouched, and a font chosen in Settings > General still wins over the bundled faces.",
+    "detail": "docs/DETAIL.md"
   }
 }
