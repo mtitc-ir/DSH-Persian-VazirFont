@@ -65,21 +65,39 @@ above on `:root` in the Styles panel; nothing is persisted by doing so.
 Prose elements are differentiated by color on one scale: an analogous
 turquoise → blue family for heading levels, with gold as the warm
 counter-accent. Each accent is mixed with the surrounding text color
-(`color-mix`), so the result adapts to light and dark surfaces automatically
-and keeps the app's own foreground legible underneath.
+(`color-mix`), so the result keeps the app's own foreground legible
+underneath, and the three bases are swapped per surface.
 
-| Variable | Default | Used for |
-|---|---|---|
-| `--dsh-persian-vazirfont-accent` | `#14b8a6` (vivid turquoise) | h2, h5, links, list markers, table headers, code blocks |
-| `--dsh-persian-vazirfont-accent-2` | `#3b82f6` (vivid blue) | h3 |
-| `--dsh-persian-vazirfont-gold` | `#d97706` (amber) | h1 gradient end, h4, blockquotes, inline code, emphasis, link underlines, rules |
+The client half measures the rendered page background and writes
+`data-dsh-persian-vazirfont-theme="light|dark"` on `<html>`; the stylesheet
+keys its bases on that attribute, so a hue dark enough to read on white is
+never used on a dark page (and the reverse). It works with any theme
+mechanism the app uses, and re-evaluates when the theme changes.
 
-Element mapping: h1 gradient (turquoise → gold), h2 turquoise, h3 blue,
-h4 gold, h5 soft turquoise, h6 muted with a turquoise share; links turquoise
-with a gold underline (gold on hover); `strong` turquoise-tinted, `em`
-gold-tinted; inline `code` on a gold tint, `pre` on a turquoise tint with an
-accent edge; blockquotes with a gold edge and tint; `textarea`/`input` are
-not recolored. Override any of the three variables in DevTools or a user
+| Variable | Light page | Dark page | Used for |
+|---|---|---|---|
+| `--dsh-persian-vazirfont-accent` | `#0d9488` | `#2dd4bf` | h2, h5, links, list markers, `strong`, `dt`, `kbd`, `summary`, table headers, code blocks, `ins` |
+| `--dsh-persian-vazirfont-accent-2` | `#2563eb` | `#60a5fa` | h3, `var`, `sub`/`sup`, nested list markers |
+| `--dsh-persian-vazirfont-gold` | `#b45309` | `#fbbf24` | h1 gradient end, h4, blockquotes, inline code, `em`, `cite`, `q`, `mark`, `del`, link underlines, rules |
+
+Before the theme is measured (first paint, or a page where the script is
+blocked) all three fall back to `#14b8a6`, `#3b82f6` and `#d97706`.
+
+Element mapping: h1 gradient (turquoise → blue → gold), h2 turquoise,
+h3 blue, h4 gold, h5 soft turquoise, h6 muted with a turquoise share; links
+turquoise with a gold underline (gold on hover, the pair inverted); headings'
+own links inherit the heading color. `strong` turquoise, `em` gold; inline
+`code` on a gold tint, `pre` on a turquoise tint with a solid accent edge
+(inline code inside `pre` resets to inherit); blockquotes gold-edged with a
+gold tint, a nested quote flipping to turquoise; list markers step
+turquoise → gold → blue by nesting depth; `dt` turquoise bold, `figcaption`
+gold italic; `kbd` with an accent frame, `samp` gold, `var` blue italic;
+`cite`/`q` gold italic; `abbr[title]` with a dotted gold underline; `ins`
+turquoise, `del` gold struck through; `summary` turquoise until the
+`details` opens, then gold; `legend` turquoise bold; `mark` on a gold
+highlight; table headers on a turquoise tint, rows zebra-striped, and a
+gold → turquoise gradient rule for `hr`. `textarea`/`input` are not
+recolored. Override any of the three variables in DevTools or a user
 stylesheet to re-skin the whole scale at once.
 
 ## Font files

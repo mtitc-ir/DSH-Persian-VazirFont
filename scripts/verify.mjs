@@ -60,6 +60,7 @@ if (manifest) {
   check("font route is '/dsh-persian-vazirfont/fonts'", indexSource.includes("'/dsh-persian-vazirfont/fonts'"))
   check('no legacy dsh-arabic font route remains', !indexSource.includes('/dsh-arabic/fonts'))
   check('text color scale variables are defined', indexSource.includes('--dsh-persian-vazirfont-accent:') && indexSource.includes('--dsh-persian-vazirfont-gold:'))
+  check('color scale is theme-aware', indexSource.includes('data-dsh-persian-vazirfont-theme') && indexSource.includes("'light'") && indexSource.includes("'dark'"))
 }
 
 try {

@@ -303,115 +303,221 @@ html:lang(ar) :is(.highlight, [class*="_highlight_"]),
    headings step through the family by level, links take turquoise with a gold
    underline, quotations and inline code take a gold tint, emphasis takes a
    measured share of each accent. Every accent is mixed with the surrounding
-   text color, so the scale stays legible on light and dark surfaces alike and
-   follows the app's own foreground instead of fighting it. Override the three
-   variables to re-skin the scale; nothing here is hard-coded per element. */
+   text color, so the scale follows the app's own foreground instead of fighting
+   it, and the bases are swapped per surface below: a hue dark enough to read on
+   white turns muddy on a dark page, and one bright enough for a dark page
+   washes out on white. Mix shares run high on purpose - a low share desaturates
+   toward the surface, which is what made the first version read as pastel.
+   Override the variables to re-skin the scale; nothing here is hard-coded per
+   element. */
 :root {
   --dsh-persian-vazirfont-accent: #14b8a6;
   --dsh-persian-vazirfont-accent-2: #3b82f6;
   --dsh-persian-vazirfont-gold: #d97706;
 }
+/* Written by the client half after measuring the rendered surface, so it works
+   with any theme mechanism the app uses (class, attribute or media query). */
+:root[data-dsh-persian-vazirfont-theme="light"] {
+  --dsh-persian-vazirfont-accent: #0d9488;
+  --dsh-persian-vazirfont-accent-2: #2563eb;
+  --dsh-persian-vazirfont-gold: #b45309;
+}
+:root[data-dsh-persian-vazirfont-theme="dark"] {
+  --dsh-persian-vazirfont-accent: #2dd4bf;
+  --dsh-persian-vazirfont-accent-2: #60a5fa;
+  --dsh-persian-vazirfont-gold: #fbbf24;
+}
 ::selection {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 55%, transparent);
+  color: inherit;
 }
 h1 {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 85%, currentColor);
+  color: var(--dsh-persian-vazirfont-accent);
   font-weight: 800;
   line-height: 1.3;
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   h1 {
-    background-image: linear-gradient(90deg, var(--dsh-persian-vazirfont-accent), var(--dsh-persian-vazirfont-gold));
+    background-image: linear-gradient(90deg, var(--dsh-persian-vazirfont-accent), var(--dsh-persian-vazirfont-accent-2) 45%, var(--dsh-persian-vazirfont-gold));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 }
 h2 {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 90%, currentColor);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 96%, currentColor);
   font-weight: 800;
   line-height: 1.35;
 }
 h3 {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent-2) 88%, currentColor);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent-2) 96%, currentColor);
   font-weight: 750;
   line-height: 1.4;
 }
 h4 {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 88%, currentColor);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 96%, currentColor);
   font-weight: 700;
   line-height: 1.4;
 }
 h5 {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 78%, currentColor);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 90%, currentColor);
   font-weight: 700;
   line-height: 1.45;
 }
 h6 {
-  color: color-mix(in srgb, currentColor 55%, var(--dsh-persian-vazirfont-accent));
+  color: color-mix(in srgb, currentColor 40%, var(--dsh-persian-vazirfont-accent));
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: 0.04em;
 }
-:is(p, li, blockquote, dd, td) a {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 93%, currentColor);
-  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 85%, transparent);
+:is(h1, h2, h3, h4, h5, h6) a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 90%, transparent);
+}
+:is(p, li, blockquote, dd, dt, td, th, figcaption, summary) a {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 96%, currentColor);
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 100%, transparent);
   text-underline-offset: 0.18em;
 }
-:is(p, li, blockquote, dd, td) a:hover {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 92%, currentColor);
-  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 85%, transparent);
+:is(p, li, blockquote, dd, dt, td, th, figcaption, summary) a:hover {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 100%, currentColor);
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 100%, transparent);
 }
-:is(p, li, blockquote, dd, td) strong {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 65%, currentColor);
+:is(p, li, blockquote, dd, dt, td, th, figcaption, summary) strong {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 88%, currentColor);
   font-weight: 700;
 }
-:is(p, li, blockquote, dd, td) em {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 88%, currentColor);
+:is(p, li, blockquote, dd, dt, td, th, figcaption, summary) em {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 96%, currentColor);
 }
-:is(p, li, blockquote, dd, td) code {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 20%, transparent);
+:is(p, li, blockquote, dd, dt, td, th, figcaption, summary) code {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 26%, transparent);
   border-radius: 0.375em;
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 82%, currentColor);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 92%, currentColor);
   font-size: 0.92em;
   padding: 0.08em 0.35em;
 }
 pre {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 15%, transparent);
-  border: 1px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 40%, transparent);
-  border-inline-start: 3px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 85%, transparent);
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 50%, transparent);
+  border-inline-start: 3px solid var(--dsh-persian-vazirfont-accent);
   border-radius: 0.5em;
   padding: 0.75em 1em;
 }
+pre code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
 blockquote {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 14%, transparent);
-  border-inline-start: 3px solid color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 95%, transparent);
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 18%, transparent);
+  border-inline-start: 3px solid var(--dsh-persian-vazirfont-gold);
   border-radius: 0.375em;
-  color: color-mix(in srgb, currentColor 74%, var(--dsh-persian-vazirfont-gold));
+  color: color-mix(in srgb, currentColor 88%, var(--dsh-persian-vazirfont-gold));
   padding-block: 0.35em;
   padding-inline-start: 1em;
 }
+blockquote blockquote {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 14%, transparent);
+  border-inline-start-color: var(--dsh-persian-vazirfont-accent);
+}
 li::marker {
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 92%, currentColor);
+  color: var(--dsh-persian-vazirfont-accent);
+}
+li li::marker {
+  color: var(--dsh-persian-vazirfont-gold);
+}
+li li li::marker {
+  color: var(--dsh-persian-vazirfont-accent-2);
 }
 mark {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 42%, transparent);
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 55%, transparent);
   color: inherit;
 }
 small, caption {
   color: color-mix(in srgb, currentColor 72%, transparent);
 }
 th {
-  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 22%, transparent);
-  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 78%, currentColor);
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 30%, transparent);
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 92%, currentColor);
 }
 td {
-  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 7%, transparent);
 }
 hr {
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 90%, transparent), color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 90%, transparent), transparent);
+  background: linear-gradient(90deg, transparent, var(--dsh-persian-vazirfont-gold), var(--dsh-persian-vazirfont-accent), transparent);
   border: 0;
   height: 1px;
+}
+
+/* Extended coverage: the inline and block elements that used to stay plain, so
+   a whole document reads as one system instead of a colored core in a gray
+   page. Each one owns exactly one accent, which keeps them distinguishable
+   from each other: strong/links turquoise, em/code/quotes gold, var blue. */
+dt {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 92%, currentColor);
+  font-weight: 700;
+}
+figcaption {
+  color: color-mix(in srgb, currentColor 60%, var(--dsh-persian-vazirfont-gold));
+  font-style: italic;
+}
+kbd {
+  background: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 45%, transparent);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 92%, currentColor);
+  font-family: inherit;
+  font-size: 0.88em;
+  padding: 0.05em 0.4em;
+}
+samp {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 92%, currentColor);
+}
+var {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent-2) 92%, currentColor);
+  font-style: italic;
+}
+cite, q {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 88%, currentColor);
+  font-style: italic;
+}
+abbr[title] {
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 80%, transparent);
+  text-underline-offset: 0.2em;
+}
+ins {
+  color: var(--dsh-persian-vazirfont-accent);
+  text-decoration-color: var(--dsh-persian-vazirfont-accent);
+}
+del {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 85%, currentColor);
+  opacity: 0.85;
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 85%, transparent);
+}
+summary {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 94%, currentColor);
+  cursor: pointer;
+  font-weight: 700;
+}
+details[open] > summary {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 92%, currentColor);
+}
+legend {
+  color: color-mix(in srgb, var(--dsh-persian-vazirfont-accent) 92%, currentColor);
+  font-weight: 700;
+}
+u {
+  text-decoration-color: color-mix(in srgb, var(--dsh-persian-vazirfont-gold) 90%, transparent);
+}
+sub, sup {
+  color: color-mix(in srgb, currentColor 80%, var(--dsh-persian-vazirfont-accent-2));
 }
 `
 
@@ -1131,8 +1237,35 @@ function dshPersianVazirFontClient() {
       }
     }
 
+    /**
+     * The scale needs different bases per surface: a hue dark enough to read on
+     * white turns muddy on a dark page, and one bright enough for a dark page
+     * washes out on white. The surface is measured (the rendered background
+     * luminance) instead of inferred from a class name, so any theme mechanism
+     * the app uses - class, attribute or media query - works the same, and the
+     * result is published as an attribute the stylesheet keys on. A fully
+     * transparent background falls back to the OS preference.
+     */
+    function syncTheme() {
+      var root = document.documentElement
+      if (!root) return
+      var dark = false
+      try {
+        var surface = getComputedStyle(document.body || root).backgroundColor
+        var parts = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(surface)
+        if (parts && (parts[4] === undefined || Number(parts[4]) > 0.5)) {
+          var luminance = (0.299 * Number(parts[1]) + 0.587 * Number(parts[2]) + 0.114 * Number(parts[3])) / 255
+          dark = luminance < 0.5
+        } else if (window.matchMedia) {
+          dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        }
+      } catch (err) {}
+      root.setAttribute('data-dsh-persian-vazirfont-theme', dark ? 'dark' : 'light')
+    }
+
     function boot() {
       ensureStyle()
+      syncTheme()
       if (enabled) {
         beginPass()
         try { scan(document.body) } catch (err) {} finally { endPass() }
@@ -1161,6 +1294,23 @@ function dshPersianVazirFontClient() {
       // Attributes are deliberately not observed: this layer writes attributes,
       // and watching them would feed its own writes back in.
       observer.observe(document.body, { childList: true, subtree: true, characterData: true })
+
+      // The theme, though, is exactly an attribute change somewhere above us,
+      // and it is not ours to write: watch only the attributes a theme switch
+      // actually touches, so the layer's own marks can never feed back in.
+      try {
+        var themeObserver = new MutationObserver(syncTheme)
+        var themeFilter = { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'color-scheme'] }
+        themeObserver.observe(document.documentElement, themeFilter)
+        if (document.body) themeObserver.observe(document.body, themeFilter)
+      } catch (err) {}
+      if (window.matchMedia) {
+        try {
+          var scheme = window.matchMedia('(prefers-color-scheme: dark)')
+          if (scheme.addEventListener) scheme.addEventListener('change', syncTheme)
+          else if (scheme.addListener) scheme.addListener(syncTheme)
+        } catch (err) {}
+      }
     }
 
     /** Apply or fully revert the layer, and remember the choice. */

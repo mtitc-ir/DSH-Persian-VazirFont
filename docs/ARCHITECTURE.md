@@ -66,7 +66,11 @@ repeated across the three role folders. `scripts/verify.mjs` asserts exactly
 that shape. The same injected stylesheet also color-differentiates prose
 (headings step turquoise → blue → gold by level, links/code/quotations take
 accent tints) from three `--dsh-persian-vazirfont-accent*` variables mixed
-with the text color, so it adapts to the app's light/dark surface; see
+with the text color. The client half measures the rendered background
+luminance, writes `data-dsh-persian-vazirfont-theme` on `<html>` and keeps it
+current through a mutation observer on the theme's own attributes plus the
+OS `prefers-color-scheme` query, so the same stylesheet serves a light and a
+dark page with bases tuned for each; see
 [CONFIGURATION.md](CONFIGURATION.md#text-colors).
 
 ## The client layer
